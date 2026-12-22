@@ -220,6 +220,20 @@ body.light .dalzon-ad .ad-links a.primary-ad{background:#38BDF8;color:#062746}
 body.light .dalzon-ad .ad-close{color:#10264a;border-color:rgba(20,54,100,.2)}
 @media(prefers-reduced-motion:reduce){.dalzon-ad{animation:none}}
 
+
+/* Espace abonnés NEWS + */
+.membership-box{margin-top:15px;padding:13px;border:1px solid rgba(56,189,248,.28);border-radius:15px;background:rgba(56,189,248,.07)}
+.membership-current{font-size:12px;color:var(--muted);margin:0 0 10px}
+.membership-current strong{color:var(--brand-blue)}
+.membership-grid{display:grid;gap:9px;margin-top:12px}
+.membership-plan{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045)}
+.membership-plan h3{font-size:13px;margin:0 0 3px}.membership-price{font-size:18px;font-weight:850;color:var(--brand-blue)}
+.membership-plan p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 9px}
+.membership-plan button{width:100%}.membership-plan button:disabled{opacity:.55;cursor:not-allowed}
+.membership-note{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.news-certified{display:inline-flex;align-items:center;gap:5px;color:#38BDF8;font-size:11px;font-weight:800;margin-top:6px}
+.news-certified svg{width:16px;height:16px;fill:currentColor}
+body.light .membership-plan{background:#f7fbff}
 </style>
 </head>
 <body>
@@ -318,7 +332,22 @@ body.light .dalzon-ad .ad-close{color:#10264a;border-color:rgba(20,54,100,.2)}
    <button class="primary" type="submit">Se connecter</button>
   </form>
   <p class="login-message" id="loginMessage" role="status"></p>
-  <div id="loggedInPanel" hidden><p class="login-message" id="loggedInEmail"></p><button class="secondary" id="logoutButton" type="button">Se déconnecter</button></div>
+  <div id="loggedInPanel" hidden>
+    <p class="login-message" id="loggedInEmail"></p>
+    <div class="membership-box">
+     <p class="membership-current" id="membershipCurrent">Formule actuelle : <strong>FREE</strong></p>
+     <p class="membership-current" id="membershipExpiry"></p>
+     <div id="newsCertifiedStatus"></div>
+     <div class="membership-grid">
+      <section class="membership-plan"><h3>FREE</h3><div class="membership-price">0 $ / mois</div><p>Lecture des actualités avec publicité.</p><button class="secondary" type="button" disabled>Formule gratuite</button></section>
+      <section class="membership-plan"><h3>PREMIUM</h3><div class="membership-price">1,90 $ / 30 jours</div><p>Lecture sans publicité et accès à l’espace abonnés. Le badge de certification TESTE reste soumis à la validation officielle.</p><button class="primary" type="button" data-buy-plan="PREMIUM">Choisir PREMIUM</button></section>
+      <section class="membership-plan"><h3>PREMIUM+</h3><div class="membership-price">2,50 $ / 30 jours</div><p>Tous les avantages PREMIUM et accès prioritaire aux avantages abonnés. Le badge de certification TESTE reste soumis à la validation officielle.</p><button class="primary" type="button" data-buy-plan="PREMIUM_PLUS">Choisir PREMIUM+</button></section>
+     </div>
+     <p class="membership-note">Le paiement est débité en USD du solde interne TESTE. Il s’agit d’un solde interne à l’application, pas d’un paiement bancaire ou Mobile Money. Chaque formule payante couvre 30 jours.</p>
+     <p class="login-message" id="membershipMessage" role="status"></p>
+    </div>
+    <button class="secondary" id="logoutButton" type="button" style="margin-top:12px">Se déconnecter</button>
+   </div>
  </div></div>
 </div>
 
@@ -348,7 +377,30 @@ const NEWS_SUPABASE_URL="https://dswomwtdeuuhojchyykd.supabase.co";
 const NEWS_SUPABASE_PUBLISHABLE_KEY="sb_publishable_6jAEkzvYz-zvFBeDYn0R8Q_-2kFU9Nc";
 const newsSupabase=window.supabase?.createClient(NEWS_SUPABASE_URL,NEWS_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let newsUser=null;
-function renderNewsAuth(user){newsUser=user;const form=$("#loginForm"),panel=$("#loggedInPanel"),email=$("#loggedInEmail"),open=$("#loginOpen");if(form)form.hidden=!!user;if(panel)panel.hidden=!user;if(email)email.textContent=user?"Connecté avec le compte TESTE : "+user.email:"";if(open){open.querySelector("span").textContent=user?"Mon compte":"Connexion";open.setAttribute("aria-label",user?"Mon compte":"Connexion")}}
+let newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};
+function paidMembershipActive(){return newsMembership.plan!=="FREE"&&newsMembership.status==="active"&&newsMembership.expires_at&&Date.parse(newsMembership.expires_at)>Date.now()}
+function renderNewsMembership(){
+ const current=$("#membershipCurrent"),expiry=$("#membershipExpiry"),cert=$("#newsCertifiedStatus"),ad=$("#dalzonAd");
+ const planName=newsMembership.plan==="PREMIUM_PLUS"?"PREMIUM+":newsMembership.plan;
+ if(current)current.innerHTML="Formule actuelle : <strong>"+planName+"</strong>";
+ if(expiry)expiry.textContent=paidMembershipActive()?"Valable jusqu’au "+new Date(newsMembership.expires_at).toLocaleDateString("fr-FR"):"Aucun abonnement payant actif.";
+ if(cert){cert.replaceChildren();if(newsMembership.certified){const mark=document.createElement("span");mark.className="news-certified";mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 14.7 4l3.5-.1 1.1 3.3 2.8 2.1-1.1 3.3 1.1 3.3-2.8 2.1-1.1 3.3-3.5-.1L12 21.8 9.3 19.6l-3.5.1-1.1-3.3-2.8-2.1L3 11l-1.1-3.3 2.8-2.1 1.1-3.3 3.5.1L12 1.8Zm-1.2 13.6 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6Z"/></svg>Compte TESTE certifié';cert.append(mark)}else{cert.textContent="Compte TESTE non certifié ou certification en attente."}}
+ document.querySelectorAll("[data-buy-plan]").forEach(button=>{const same=paidMembershipActive()&&newsMembership.plan===button.dataset.buyPlan;button.disabled=!!same;button.textContent=same?"Formule active":"Choisir "+(button.dataset.buyPlan==="PREMIUM_PLUS"?"PREMIUM+":"PREMIUM")});
+ if(ad&&paidMembershipActive())ad.classList.remove("show");
+}
+async function loadNewsMembership(){
+ if(!newsUser||!newsSupabase){newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};renderNewsMembership();return}
+ const [subResult,certResult]=await Promise.all([
+  newsSupabase.from("newsplus_subscriptions").select("plan,status,expires_at").eq("user_id",newsUser.id).maybeSingle(),
+  newsSupabase.from("teste_certified_accounts").select("user_id").eq("user_id",newsUser.id).maybeSingle()
+ ]);
+ if(subResult.error)throw new Error("Abonnements non configurés : exécutez le fichier SQL NEWS + dans Supabase.");
+ if(certResult.error)throw new Error("Lecture de la certification TESTE impossible : vérifiez les autorisations RLS.");
+ newsMembership={plan:subResult.data?.plan||"FREE",status:subResult.data?.status||"active",expires_at:subResult.data?.expires_at||null,certified:!!certResult.data};
+ if(newsMembership.expires_at&&Date.parse(newsMembership.expires_at)<=Date.now())newsMembership.status="expired";
+ renderNewsMembership();
+}
+function renderNewsAuth(user){newsUser=user;const form=$("#loginForm"),panel=$("#loggedInPanel"),email=$("#loggedInEmail"),open=$("#loginOpen");if(form)form.hidden=!!user;if(panel)panel.hidden=!user;if(email)email.textContent=user?"Connecté avec le compte TESTE : "+user.email:"";if(open){open.querySelector("span").textContent=user?"Mon compte":"Connexion";open.setAttribute("aria-label",user?"Mon compte":"Connexion")}if(!user){newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};renderNewsMembership()}}
 const articles = [
 {id:"global-ai",type:"Monde · Intelligence artificielle",category:"Intelligence artificielle",title:"Les grandes entreprises d’IA au cœur du débat sur les règles de sécurité",date:"22 décembre 2026",summary:"Aux États-Unis, plusieurs acteurs majeurs de l’intelligence artificielle défendent des propositions de tests indépendants et de signalement des incidents pour les modèles avancés.",body:"Les entreprises d’intelligence artificielle et les responsables publics discutent de nouvelles règles pour mieux évaluer les systèmes avancés, signaler les incidents et renforcer la sécurité. Le débat porte notamment sur les tests avant lancement et la responsabilité des acteurs du secteur.",source:"Reuters",sourceUrl:"https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/"},
 {id:"global-openai",type:"Monde · Entreprises",category:"Entreprises mondiales",title:"L’IA d’entreprise évolue vers des outils capables d’accomplir des tâches complexes",date:"21 décembre 2026",summary:"Les grands laboratoires élargissent leurs travaux vers les outils professionnels, l’ingénierie logicielle et la recherche, avec une attention accrue à la supervision.",body:"Les entreprises technologiques explorent des systèmes d’IA capables d’assister des équipes dans des tâches professionnelles plus complexes. Cette évolution renforce aussi les discussions sur la supervision humaine, les contrôles d’accès et la sécurité des outils autonomes.",source:"Reuters",sourceUrl:"https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/"},
@@ -397,13 +449,14 @@ function closeLogin(){$("#loginModal").classList.remove("open");document.body.st
 $("#loginOpen").addEventListener("click",openLogin);$("#loginClose").addEventListener("click",closeLogin);$("#loginModal").addEventListener("click",e=>{if(e.target===$("#loginModal"))closeLogin()});
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value,button=$("#loginForm button[type=submit]");if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}if(!newsSupabase){$("#loginMessage").textContent="Service de connexion indisponible. Réessayez plus tard.";return}button.disabled=true;button.textContent="Connexion…";$("#loginMessage").textContent="Vérification de votre compte TESTE…";try{const {data,error}=await newsSupabase.auth.signInWithPassword({email,password});if(error)throw error;renderNewsAuth(data.user);$("#loginMessage").textContent="Connexion réussie.";setTimeout(closeLogin,900)}catch(error){$("#loginMessage").textContent=error.message==="Invalid login credentials"?"Adresse e-mail ou mot de passe incorrect.":(error.message||"Connexion impossible. Réessayez.")}finally{button.disabled=false;button.textContent="Se connecter"}});
 $("#logoutButton").addEventListener("click",async()=>{if(!newsSupabase)return;const {error}=await newsSupabase.auth.signOut();if(error){$("#loginMessage").textContent="Déconnexion impossible.";return}renderNewsAuth(null);$("#loginMessage").textContent="Vous êtes déconnecté."});
-if(newsSupabase){newsSupabase.auth.getSession().then(({data})=>renderNewsAuth(data.session?.user||null));newsSupabase.auth.onAuthStateChange((_event,session)=>renderNewsAuth(session?.user||null))}else{$("#loginMessage").textContent="Service de connexion indisponible."}
+if(newsSupabase){newsSupabase.auth.getSession().then(async({data})=>{const user=data.session?.user||null;renderNewsAuth(user);if(user){try{await loadNewsMembership()}catch(error){$("#membershipMessage").textContent=error.message}}});newsSupabase.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;renderNewsAuth(user);if(user)setTimeout(()=>loadNewsMembership().catch(error=>{$("#membershipMessage").textContent=error.message}),0)})}else{$("#loginMessage").textContent="Service de connexion indisponible."}
+document.addEventListener("click",async event=>{const button=event.target.closest("[data-buy-plan]");if(!button)return;if(!newsUser||!newsSupabase){$("#membershipMessage").textContent="Connectez-vous d’abord avec votre compte TESTE.";return}const plan=button.dataset.buyPlan;const price=plan==="PREMIUM"?1.90:2.50;if(!window.confirm("Confirmer l’achat de "+(plan==="PREMIUM"?"PREMIUM":"PREMIUM+")+" pour "+price.toFixed(2)+" USD, débité du solde interne TESTE ?"))return;button.disabled=true;button.textContent="Paiement…";$("#membershipMessage").textContent="Vérification du solde TESTE…";try{const key=window.crypto?.randomUUID?window.crypto.randomUUID():([1,2,3,4].map(()=>Math.random().toString(16).slice(2)).join("-"));const {data,error}=await newsSupabase.rpc("newsplus_purchase_subscription",{p_plan:plan,p_idempotency_key:key});if(error)throw error;await loadNewsMembership();$("#membershipMessage").textContent="Abonnement activé jusqu’au "+new Date(data.expires_at).toLocaleDateString("fr-FR")+". Paiement TESTE confirmé.";toast("Abonnement "+(plan==="PREMIUM"?"PREMIUM":"PREMIUM+")+" activé.")}catch(error){$("#membershipMessage").textContent=error.message||"Paiement impossible."}finally{renderNewsMembership()}});
 renderLists();
 
 const dalzonAd=$("#dalzonAd"),dalzonAdClose=$("#dalzonAdClose");
 if(dalzonAd&&dalzonAdClose){
   const adDismissed=()=>{try{return sessionStorage.getItem("dalzon-ad-dismissed")==="1"}catch{return false}};
-  if(!adDismissed()) window.setTimeout(()=>dalzonAd.classList.add("show"),6000);
+  if(!adDismissed()) window.setTimeout(()=>{if(!paidMembershipActive())dalzonAd.classList.add("show")},6000);
   dalzonAdClose.addEventListener("click",()=>{dalzonAd.classList.remove("show");try{sessionStorage.setItem("dalzon-ad-dismissed","1")}catch{}});
 }
 
