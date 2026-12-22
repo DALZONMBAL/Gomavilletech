@@ -318,6 +318,7 @@ body.light .dalzon-ad .ad-close{color:#10264a;border-color:rgba(20,54,100,.2)}
    <button class="primary" type="submit">Se connecter</button>
   </form>
   <p class="login-message" id="loginMessage" role="status"></p>
+  <div id="loggedInPanel" hidden><p class="login-message" id="loggedInEmail"></p><button class="secondary" id="logoutButton" type="button">Se déconnecter</button></div>
  </div></div>
 </div>
 
@@ -340,8 +341,14 @@ body.light .dalzon-ad .ad-close{color:#10264a;border-color:rgba(20,54,100,.2)}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
+const NEWS_SUPABASE_URL="https://dswomwtdeuuhojchyykd.supabase.co";
+const NEWS_SUPABASE_PUBLISHABLE_KEY="sb_publishable_6jAEkzvYz-zvFBeDYn0R8Q_-2kFU9Nc";
+const newsSupabase=window.supabase?.createClient(NEWS_SUPABASE_URL,NEWS_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let newsUser=null;
+function renderNewsAuth(user){newsUser=user;const form=$("#loginForm"),panel=$("#loggedInPanel"),email=$("#loggedInEmail"),open=$("#loginOpen");if(form)form.hidden=!!user;if(panel)panel.hidden=!user;if(email)email.textContent=user?"Connecté avec le compte TESTE : "+user.email:"";if(open){open.querySelector("span").textContent=user?"Mon compte":"Connexion";open.setAttribute("aria-label",user?"Mon compte":"Connexion")}}
 const articles = [
 {id:"global-ai",type:"Monde · Intelligence artificielle",category:"Intelligence artificielle",title:"Les grandes entreprises d’IA au cœur du débat sur les règles de sécurité",date:"22 décembre 2026",summary:"Aux États-Unis, plusieurs acteurs majeurs de l’intelligence artificielle défendent des propositions de tests indépendants et de signalement des incidents pour les modèles avancés.",body:"Les entreprises d’intelligence artificielle et les responsables publics discutent de nouvelles règles pour mieux évaluer les systèmes avancés, signaler les incidents et renforcer la sécurité. Le débat porte notamment sur les tests avant lancement et la responsabilité des acteurs du secteur.",source:"Reuters",sourceUrl:"https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/"},
 {id:"global-openai",type:"Monde · Entreprises",category:"Entreprises mondiales",title:"L’IA d’entreprise évolue vers des outils capables d’accomplir des tâches complexes",date:"21 décembre 2026",summary:"Les grands laboratoires élargissent leurs travaux vers les outils professionnels, l’ingénierie logicielle et la recherche, avec une attention accrue à la supervision.",body:"Les entreprises technologiques explorent des systèmes d’IA capables d’assister des équipes dans des tâches professionnelles plus complexes. Cette évolution renforce aussi les discussions sur la supervision humaine, les contrôles d’accès et la sécurité des outils autonomes.",source:"Reuters",sourceUrl:"https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/"},
@@ -388,7 +395,9 @@ $("#copyPage").addEventListener("click",()=>copyText(location.href,"Lien de la p
 function openLogin(){$("#loginModal").classList.add("open");document.body.style.overflow="hidden";$("#email").focus()}
 function closeLogin(){$("#loginModal").classList.remove("open");document.body.style.overflow="";$("#loginMessage").textContent=""}
 $("#loginOpen").addEventListener("click",openLogin);$("#loginClose").addEventListener("click",closeLogin);$("#loginModal").addEventListener("click",e=>{if(e.target===$("#loginModal"))closeLogin()});
-$("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}$("#loginMessage").textContent="L'espace abonnés n'est pas encore ouvert. Merci de revenir bientôt."});
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value,button=$("#loginForm button[type=submit]");if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}if(!newsSupabase){$("#loginMessage").textContent="Service de connexion indisponible. Réessayez plus tard.";return}button.disabled=true;button.textContent="Connexion…";$("#loginMessage").textContent="Vérification de votre compte TESTE…";try{const {data,error}=await newsSupabase.auth.signInWithPassword({email,password});if(error)throw error;renderNewsAuth(data.user);$("#loginMessage").textContent="Connexion réussie.";setTimeout(closeLogin,900)}catch(error){$("#loginMessage").textContent=error.message==="Invalid login credentials"?"Adresse e-mail ou mot de passe incorrect.":(error.message||"Connexion impossible. Réessayez.")}finally{button.disabled=false;button.textContent="Se connecter"}});
+$("#logoutButton").addEventListener("click",async()=>{if(!newsSupabase)return;const {error}=await newsSupabase.auth.signOut();if(error){$("#loginMessage").textContent="Déconnexion impossible.";return}renderNewsAuth(null);$("#loginMessage").textContent="Vous êtes déconnecté."});
+if(newsSupabase){newsSupabase.auth.getSession().then(({data})=>renderNewsAuth(data.session?.user||null));newsSupabase.auth.onAuthStateChange((_event,session)=>renderNewsAuth(session?.user||null))}else{$("#loginMessage").textContent="Service de connexion indisponible."}
 renderLists();
 
 const dalzonAd=$("#dalzonAd"),dalzonAdClose=$("#dalzonAdClose");
