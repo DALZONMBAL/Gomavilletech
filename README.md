@@ -1,17 +1,16 @@
 # NEWS +
 
-**NEWS +** est un média numérique d'information proposant des actualités, des guides, des vidéos ainsi que des rubriques radio et télévision.
+NEWS + est un média numérique consacré à l’actualité technologique à Goma, en RDC, en Afrique et dans le monde.
 
-## Identité
-- Nom public : NEWS +
-- Site : https://news.dalzonshule.com/
-- Édition : DALZON ENTREPRISE
+## Rubriques
+- Actualités des entreprises technologiques et de l’innovation.
+- Dossiers sur les entreprises et hubs de Goma.
+- Intelligence artificielle, cybersécurité, énergie, télécoms et économie numérique.
+- Lecteurs radio et télévision prêts à recevoir les flux officiels.
+- PWA installable, recherche, favoris et thèmes clair/sombre.
 
-## Fichiers
-- `index.html` : interface et contenus de l'application.
-- `manifest.webmanifest` : identité et paramètres PWA.
-- `sw.js` : cache et stratégie de mise à jour.
-- `icon.svg` : icône NEWS +.
+## Diffusion en direct
+Les lecteurs radio et télévision sont intégrés. Pour activer la diffusion, renseigner les URL officielles audio et vidéo dans LIVE_CONFIG dans index.html. Les lecteurs restent en attente tant qu’aucun flux réel n’est configuré.
 
-## Publication
-Vérifier les informations, les dates, les liens et les droits des images avant publication. Les contenus d'exemple doivent être remplacés ou confirmés par la rédaction avant diffusion officielle.
+## Ligne éditoriale
+Les actualités externes affichent leur média source et renvoient vers l’article original. Les dossiers sur les entreprises locales sont identifiés comme présentations d’écosystème et ne doivent pas être présentés comme des annonces récentes sans vérification.
