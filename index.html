@@ -180,6 +180,46 @@ body.light .search-panel input{background:#fff;color:var(--text)}
 @media(max-width:439px){.brand-row{gap:8px}.logo-ring{width:56px;height:56px;flex-basis:56px}.brand-name{font-size:30px}.brand-sub{font-size:10px;max-width:150px}.brand-divider{display:none}.action-btn.login{width:42px;min-width:42px;padding:0;border-radius:50%;font-size:0}.action-btn.login svg{width:20px;height:20px}.actions{gap:5px}.tab{font-size:9px}.tab svg{width:18px;height:18px}.nav-row{gap:2px;padding:4px}.search-toggle{width:34px;flex-basis:34px}}
 @media(min-width:600px){.content{padding-top:22px}.modal{align-items:center}.hero-title{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Harmonisation éditoriale : hiérarchie discrète et lecture régulière */
+.brand-name{font-size:25px;letter-spacing:-.4px}
+.logo-ring{width:50px;height:50px;flex-basis:50px}
+.logo-mark{font-size:23px}
+.brand-row{min-height:54px}
+.hero-title,.view-heading h1{font-size:18px;line-height:1.35;letter-spacing:0}
+.section-title{font-size:16px;line-height:1.35;letter-spacing:0}
+.modal-content h2{font-size:18px;line-height:1.4}
+.modal-body{font-size:13px;line-height:1.6}
+.broadcast-title{font-size:15px}
+.broadcast-note,.view-heading p,.section-sub{font-size:12px;line-height:1.5}
+.program{font-size:13px}
+.time{font-size:13px}
+.story-title{font-size:13px;line-height:1.4;font-weight:750}
+.story-desc{font-size:12px;line-height:1.5}
+.summary{font-size:13px;line-height:1.6}
+.hero-content{padding:15px}
+.section{margin:20px 0}
+@media(max-width:439px){.brand-name{font-size:23px}.logo-ring{width:46px;height:46px;flex-basis:46px}.logo-mark{font-size:21px}.hero-title,.view-heading h1{font-size:17px}}
+/* Publicité officielle Dalzon Entreprise */
+.dalzon-ad{position:fixed;z-index:75;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(456px,calc(100% - 24px));margin:auto;padding:14px 42px 14px 15px;border:1px solid rgba(56,189,248,.5);border-radius:17px;background:linear-gradient(125deg,#082b70 0%,#061a44 100%);box-shadow:0 18px 55px rgba(0,0,0,.4);display:none;animation:adIn .35s ease both}
+.dalzon-ad.show{display:block}
+.dalzon-ad .ad-kicker{font-size:10px;letter-spacing:.08em;font-weight:850;color:#38BDF8;text-transform:uppercase}
+.dalzon-ad h2{font-size:15px;line-height:1.35;margin:5px 0;color:#fff}
+.dalzon-ad p{font-size:12px;line-height:1.45;margin:0 0 10px;color:#d6e8ff}
+.dalzon-ad .ad-links{display:flex;flex-wrap:wrap;gap:7px}
+.dalzon-ad .ad-links a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;color:#fff;text-decoration:none;font-size:11px;font-weight:750;background:rgba(255,255,255,.08)}
+.dalzon-ad .ad-links a.primary-ad{background:#38BDF8;color:#062746;border-color:#38BDF8}
+.dalzon-ad .ad-close{position:absolute;right:9px;top:9px;width:29px;height:29px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:19px;line-height:1}
+.dalzon-ad .ad-credit{font-size:10px;color:#9fbce5;margin-top:9px}
+@keyframes adIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.light .dalzon-ad{background:linear-gradient(125deg,#fff,#eaf4ff);border-color:rgba(26,107,255,.25)}
+body.light .dalzon-ad h2,body.light .dalzon-ad .ad-links a{color:#10264a}
+body.light .dalzon-ad p{color:#536b8e}
+body.light .dalzon-ad .ad-links a{border-color:rgba(20,54,100,.16);background:rgba(15,70,150,.06)}
+body.light .dalzon-ad .ad-links a.primary-ad{background:#38BDF8;color:#062746}
+body.light .dalzon-ad .ad-close{color:#10264a;border-color:rgba(20,54,100,.2)}
+@media(prefers-reduced-motion:reduce){.dalzon-ad{animation:none}}
+
 </style>
 </head>
 <body>
@@ -280,6 +320,24 @@ body.light .search-panel input{background:#fff;color:var(--text)}
   <p class="login-message" id="loginMessage" role="status"></p>
  </div></div>
 </div>
+
+<div class="dalzon-ad" id="dalzonAd" role="dialog" aria-label="Découvrez les plateformes Dalzon Entreprise">
+ <button class="ad-close" id="dalzonAdClose" type="button" aria-label="Fermer la publicité">×</button>
+ <div class="ad-kicker">Partenaire officiel · Dalzon Entreprise</div>
+ <h2>Le numérique prend une nouvelle dimension.</h2>
+ <p>Découvrez nos solutions, nos services et nos plateformes conçus pour connecter, apprendre et innover.</p>
+ <div class="ad-links">
+  <a class="primary-ad" href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Site officiel</a>
+  <a href="https://app.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Dalzon Shule</a>
+  <a href="https://teste.dalzonshule.com/" target="_blank" rel="noopener noreferrer">TESTE</a>
+  <a href="https://ndule.dalzonshule.com/" target="_blank" rel="noopener noreferrer">NDULE+</a>
+  <a href="https://dalzonbuild.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Dalzon Build</a>
+  <a href="https://www.instagram.com/dalzonentreprise/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  <a href="https://www.facebook.com/100076102129310/" target="_blank" rel="noopener noreferrer">Facebook</a>
+  <a href="https://www.tiktok.com/@dalzonentreprise" target="_blank" rel="noopener noreferrer">TikTok</a>
+ </div>
+ <div class="ad-credit">Une initiative de Dalzon Entreprise · Dans toutes les nouvelles technologies</div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -332,6 +390,14 @@ function closeLogin(){$("#loginModal").classList.remove("open");document.body.st
 $("#loginOpen").addEventListener("click",openLogin);$("#loginClose").addEventListener("click",closeLogin);$("#loginModal").addEventListener("click",e=>{if(e.target===$("#loginModal"))closeLogin()});
 $("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}$("#loginMessage").textContent="L'espace abonnés n'est pas encore ouvert. Merci de revenir bientôt."});
 renderLists();
+
+const dalzonAd=$("#dalzonAd"),dalzonAdClose=$("#dalzonAdClose");
+if(dalzonAd&&dalzonAdClose){
+  const adDismissed=()=>{try{return sessionStorage.getItem("dalzon-ad-dismissed")==="1"}catch{return false}};
+  if(!adDismissed()) window.setTimeout(()=>dalzonAd.classList.add("show"),6000);
+  dalzonAdClose.addEventListener("click",()=>{dalzonAd.classList.remove("show");try{sessionStorage.setItem("dalzon-ad-dismissed","1")}catch{}});
+}
+
 function configureLive(kind){const tv=kind==="tv";if(tv){$("#tvStatus").textContent="Lecteur YouTube intégré. Appuyez sur lecture pour regarder le direct.";return}const player=$("#radioPlayer"),url=LIVE_CONFIG.radio,status=$("#radioStatus"),play=$("#radioPlay"),stop=$("#radioStop");if(url){player.src=url;play.disabled=false;status.textContent="Flux configuré. Appuyez sur lecture pour démarrer.";play.addEventListener("click",()=>player.play().catch(()=>status.textContent="Lecture impossible : vérifiez le flux et la connexion."));stop.addEventListener("click",()=>{player.pause();player.currentTime=0})}else{status.textContent="Le lecteur est prêt, mais l’adresse officielle du flux audio n’a pas encore été fournie. Aucun faux direct n’est diffusé.";play.disabled=true;stop.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load()})}}
 configureLive("tv");configureLive("radio");
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("NEWS + : service worker non enregistré",error)))}
