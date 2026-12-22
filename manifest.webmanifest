@@ -1,17 +1,15 @@
 {
-  "id": "./",
-  "name": "GomaVilleTech — Actualités technologiques",
-  "short_name": "GomaVilleTech",
-  "description": "Actualités technologiques mondiales et nouvelles de DALZON ENTREPRISE.",
-  "lang": "fr",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#071426",
-  "theme_color": "#071426",
-  "categories": ["news", "technology", "education"],
-  "icons": [
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+  "id":"./",
+  "name":"GomaVilleTech",
+  "short_name":"GomaVilleTech",
+  "description":"Actualités technologiques et innovation.",
+  "lang":"fr",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait-primary",
+  "background_color":"#081321",
+  "theme_color":"#081321",
+  "categories":["news","technology"],
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
