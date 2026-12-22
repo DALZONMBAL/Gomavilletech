@@ -334,6 +334,7 @@ body.light .membership-plan{background:#f7fbff}
   <p class="login-message" id="loginMessage" role="status"></p>
   <div id="loggedInPanel" hidden>
     <p class="login-message" id="loggedInEmail"></p>
+    <p class="login-message" id="loggedInName">Nom d’utilisateur : chargement…</p>
     <div class="membership-box">
      <p class="membership-current" id="membershipCurrent">Formule actuelle : <strong>FREE</strong></p>
      <p class="membership-current" id="membershipExpiry"></p>
@@ -400,7 +401,24 @@ async function loadNewsMembership(){
  if(newsMembership.expires_at&&Date.parse(newsMembership.expires_at)<=Date.now())newsMembership.status="expired";
  renderNewsMembership();
 }
-function renderNewsAuth(user){newsUser=user;const form=$("#loginForm"),panel=$("#loggedInPanel"),email=$("#loggedInEmail"),open=$("#loginOpen");if(form)form.hidden=!!user;if(panel)panel.hidden=!user;if(email)email.textContent=user?"Connecté avec le compte TESTE : "+user.email:"";if(open){open.querySelector("span").textContent=user?"Mon compte":"Connexion";open.setAttribute("aria-label",user?"Mon compte":"Connexion")}if(!user){newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};renderNewsMembership()}}
+async function renderNewsAuth(user){
+ newsUser=user;
+ const form=$("#loginForm"),panel=$("#loggedInPanel"),email=$("#loggedInEmail"),name=$("#loggedInName"),open=$("#loginOpen");
+ if(form)form.hidden=!!user;
+ if(panel)panel.hidden=!user;
+ if(email)email.textContent=user?"Connecté avec le compte TESTE : "+user.email:"";
+ if(name)name.textContent=user?"Nom d’utilisateur : chargement depuis TESTE…":"";
+ if(open){open.querySelector("span").textContent=user?"Mon compte":"Connexion";open.setAttribute("aria-label",user?"Mon compte":"Connexion")}
+ if(!user){newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};renderNewsMembership();return}
+ if(newsSupabase&&name){
+  const activeId=user.id;
+  const {data,error}=await newsSupabase.from("teste_profiles").select("full_name,account_id").eq("user_id",activeId).maybeSingle();
+  if(newsUser?.id!==activeId)return;
+  if(error){name.textContent="Nom d’utilisateur : indisponible pour le moment.";return}
+  const displayName=(data?.full_name||"").trim();
+  name.textContent=displayName?("Nom d’utilisateur : "+displayName):"Nom d’utilisateur : non renseigné dans TESTE";
+ }
+}
 const articles = [
 {id:"global-ai",type:"Monde · Intelligence artificielle",category:"Intelligence artificielle",title:"Les grandes entreprises d’IA au cœur du débat sur les règles de sécurité",date:"22 décembre 2026",summary:"Aux États-Unis, plusieurs acteurs majeurs de l’intelligence artificielle défendent des propositions de tests indépendants et de signalement des incidents pour les modèles avancés.",body:"Les entreprises d’intelligence artificielle et les responsables publics discutent de nouvelles règles pour mieux évaluer les systèmes avancés, signaler les incidents et renforcer la sécurité. Le débat porte notamment sur les tests avant lancement et la responsabilité des acteurs du secteur.",source:"Reuters",sourceUrl:"https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/"},
 {id:"global-openai",type:"Monde · Entreprises",category:"Entreprises mondiales",title:"L’IA d’entreprise évolue vers des outils capables d’accomplir des tâches complexes",date:"21 décembre 2026",summary:"Les grands laboratoires élargissent leurs travaux vers les outils professionnels, l’ingénierie logicielle et la recherche, avec une attention accrue à la supervision.",body:"Les entreprises technologiques explorent des systèmes d’IA capables d’assister des équipes dans des tâches professionnelles plus complexes. Cette évolution renforce aussi les discussions sur la supervision humaine, les contrôles d’accès et la sécurité des outils autonomes.",source:"Reuters",sourceUrl:"https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/"},
