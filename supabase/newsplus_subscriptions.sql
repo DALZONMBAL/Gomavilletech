@@ -1,5 +1,6 @@
 -- NEWS + — abonnements payés avec le solde interne TESTE (USD).
 -- IMPORTANT : le portefeuille TESTE est un solde interne de l'application, pas un service bancaire ni de l'argent liquide.
+-- À exécuter une seule fois dans Supabase > SQL Editor du projet TESTE partagé.
 begin;
 
 create table if not exists public.newsplus_subscriptions (
@@ -55,7 +56,7 @@ declare
   v_expires timestamptz;
 begin
   if v_user is null then raise exception 'Connectez-vous avec votre compte TESTE.'; end if;
-  if p_plan not in ('PREMIUM','PREMIUM_PLUS') then raise exception 'Formule invalide.'; end if;
+  if p_plan is null or p_plan not in ('PREMIUM','PREMIUM_PLUS') then raise exception 'Formule invalide.'; end if;
   if p_idempotency_key is null then raise exception 'Référence de paiement manquante.'; end if;
   v_amount := case p_plan when 'PREMIUM' then 190 else 250 end;
 
