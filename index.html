@@ -1,137 +1,271 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081a2b"><meta name="description" content="RTNC — maquette indépendante de démonstration.">
-<meta property="og:title" content="RTNC | Maquette indépendante"><meta property="og:description" content="Maquette indépendante de média audiovisuel."><meta property="og:type" content="website">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>RTNC | Maquette indépendante</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B3B92">
+<meta name="description" content="RTNC — Radio Télévision Nationale Congolaise. Actualités, guides, vidéos, radio et télévision.">
+<meta property="og:title" content="RTNC — Radio Télévision Nationale Congolaise">
+<meta property="og:description" content="L'information, les programmes et les contenus de la RTNC.">
+<title>RTNC — Radio Télévision Nationale Congolaise</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#0d1d32;--panel2:#122640;--text:#eef5ff;--muted:#9aacc3;--line:#203650;--blue:#57b8ff;--cyan:#8bdcff;--shadow:0 18px 50px #0005}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#12385b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 22px}.topline{height:34px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.topline .shell{height:100%;display:flex;align-items:center;justify-content:space-between}.header{position:sticky;top:0;z-index:20;background:#071426eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);font-weight:850;font-size:20px;letter-spacing:-.7px;white-space:nowrap}.brand img{width:39px;height:39px}.brand em{color:var(--blue);font-style:normal}.links{display:flex;gap:22px;align-items:center;flex:1}.links button,.nav-actions button,.chip,.category button{background:none;border:0;color:var(--muted);padding:8px 0}.links button:hover,.links button.active{color:var(--text)}.nav-actions{display:flex;gap:10px;align-items:center}.iconbtn,.primary,.secondary{border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);background:var(--panel)}.primary{background:linear-gradient(135deg,#1688d7,#4bbcff);color:#041323;border:0;font-weight:800}.secondary:hover,.iconbtn:hover{border-color:var(--blue)}.hero{padding:54px 0 34px}.eyebrow{color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-3px;max-width:760px;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{max-width:620px;color:var(--muted);font-size:17px}.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:34px 0 18px}.section-head h2{font-size:25px;letter-spacing:-.8px;margin:4px 0}.muted{color:var(--muted)}.feature-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.feature{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;min-height:310px;background:linear-gradient(135deg,#102d49,#0b1a2e);box-shadow:var(--shadow)}.feature.main{min-height:390px}.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48}.feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061222 4%,#061222b8 48%,transparent 100%)}.feature-content{position:absolute;z-index:1;bottom:0;padding:25px;max-width:700px}.tag{display:inline-flex;padding:5px 9px;border-radius:7px;background:#147fc4;color:white;font-size:11px;font-weight:800;letter-spacing:.4px}.feature h3{font-size:clamp(23px,3vw,35px);line-height:1.13;letter-spacing:-1px;margin:12px 0}.feature p{color:#c4d2e3;margin:0}.feature-stack{display:grid;gap:16px}.feature-stack .feature{min-height:187px}.feature-stack h3{font-size:21px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:190px;position:relative}.search input{width:100%;padding:12px 14px 12px 42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);outline:none}.search input:focus{border-color:var(--blue)}.search span{position:absolute;left:14px;top:10px;color:var(--muted)}.category{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}.category button{white-space:nowrap;padding:8px 13px;border:1px solid var(--line);border-radius:30px}.category button.active{background:#123c5c;color:#bde7ff;border-color:#286c9b}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--line);background:linear-gradient(155deg,#10233a,#0b192b);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#3975a0}.card img{width:100%;height:175px;object-fit:cover;background:#142a40}.card-body{padding:17px}.meta{font-size:11px;color:var(--muted);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.card h3{font-size:19px;line-height:1.25;letter-spacing:-.35px;margin:10px 0}.card p{color:var(--muted);font-size:13px;margin:0 0 15px}.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}.read{color:var(--cyan);background:none;border:0;padding:0;font-weight:750}.save{background:none;border:0;color:var(--muted);font-size:18px}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);grid-column:1/-1}.dalzon{margin:56px 0;padding:30px;border:1px solid #245078;border-radius:22px;background:linear-gradient(120deg,#0c2944,#0c1b30);display:flex;justify-content:space-between;gap:25px;align-items:center}.dalzon h2{font-size:27px;margin:7px 0}.dalzon p{color:var(--muted);max-width:650px;margin:0}.footer{border-top:1px solid var(--line);padding:34px 0 25px;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer strong{color:var(--text)}.footer a{color:var(--cyan);text-decoration:none}.modal{position:fixed;inset:0;z-index:60;background:#020812d9;display:none;overflow:auto;padding:22px;backdrop-filter:blur(10px)}.modal.open{display:block}.modal-box{max-width:780px;margin:5vh auto;background:#0c1c30;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.modal-box img{width:100%;max-height:340px;object-fit:cover}.modal-content{padding:25px}.modal-content h2{font-size:32px;line-height:1.12}.close{float:right}.notice{font-size:12px;color:var(--muted);padding:12px 14px;background:#10243a;border-radius:10px;margin-top:20px}.mobile-menu{display:none}
-body.light{color-scheme:light;--bg:#f3f7fb;--panel:#fff;--panel2:#eaf2fa;--text:#102238;--muted:#586b80;--line:#d6e1eb;--shadow:0 18px 45px #17314b14;background:radial-gradient(ellipse at 80% -10%,#d6edff 0,transparent 40%),var(--bg)}body.light .header{background:#f3f7fbee}body.light .feature:after{background:linear-gradient(0deg,#071629eF 4%,#07162990 55%,transparent)}body.light .feature-content{color:#fff}body.light .card{background:#fff}body.light .dalzon{background:linear-gradient(120deg,#e0f2ff,#f5f9ff)}body.light .modal-box{background:#fff}
-@media(max-width:800px){.links{display:none}.nav{height:65px}.mobile-menu{display:inline-flex}.feature-grid{grid-template-columns:1fr}.feature.main{min-height:350px}.feature-stack{grid-template-columns:1fr 1fr}.feature-stack .feature{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}.dalzon{align-items:flex-start;flex-direction:column}}
-@media(max-width:540px){.shell{padding:0 15px}.topline .shell span:last-child{display:none}.nav-actions .install{display:none}.brand{font-size:18px}.hero h1{letter-spacing:-2px}.feature-stack{grid-template-columns:1fr}.feature-stack .feature{min-height:170px}.grid{grid-template-columns:1fr}.card img{height:205px}.section-head{align-items:start;flex-direction:column}.dalzon{padding:22px}.feature.main{min-height:360px}}
-
-.ad-slot{margin:28px 0;border:1px solid #27577c;border-radius:18px;background:linear-gradient(110deg,#102e4c,#0c1b30);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
-.ad-slot:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#218bd51c;right:8%;top:-130px}
-.ad-label{display:inline-block;color:#9bdcff;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
-.ad-slot h3{font-size:23px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.5px}.ad-slot p{margin:0;color:var(--muted);max-width:650px;font-size:13px}
-.ad-slot .primary,.ad-slot a{position:relative;z-index:1;white-space:nowrap;text-decoration:none}
-.ad-inline{margin:18px 0;border:1px dashed #32658b;border-radius:15px;padding:17px;background:#0d2136;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.ad-inline p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0 45px}
-.info-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}
-.ui-icon{width:19px;height:19px;display:inline-block;vertical-align:middle;fill:none}.topic-icon{width:30px;height:30px;display:block;color:var(--blue)}.info-card .symbol{font-size:25px}.info-card h3{margin:9px 0 5px;font-size:17px}.info-card p{margin:0;color:var(--muted);font-size:13px}
-body.light .ad-slot{background:linear-gradient(110deg,#e2f3ff,#f6fbff)}body.light .ad-inline{background:#edf6fd}
-@media(max-width:650px){.ad-slot{align-items:flex-start;flex-direction:column;padding:19px}.ad-inline{align-items:flex-start;flex-direction:column}.info-grid{grid-template-columns:1fr}}
-.reaction-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.react{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:6px 10px;font-size:12px}.react.active{border-color:#328ac4;background:#123c5c;color:#bce8ff}:root{--bg:#f5f6f7;--panel:#fff;--panel2:#eef1f4;--text:#17212b;--muted:#65717d;--line:#dce1e6;--blue:#1769aa;--cyan:#3b80b5;--shadow:0 8px 26px #17212b0c;color-scheme:light}body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}.header{background:#fff;border-bottom:1px solid #d9dfe5;backdrop-filter:none}.brand{font-family:Georgia,serif}.brand em,.hero h1 span{color:#1769aa}.nav{height:70px}.links button{font-size:13px;font-weight:700;color:#44515e}.hero{padding:46px 0 27px;border-bottom:1px solid var(--line)}.eyebrow{color:#1769aa;letter-spacing:1.25px}.hero h1,.section-head h2,.card h3{font-family:Georgia,'Times New Roman',serif}.hero h1{letter-spacing:-1.8px;color:#17212b}.hero p{color:#53606c}.feature{border-radius:5px;box-shadow:none;border:0}.feature.main{min-height:360px}.feature-content{padding:22px}.tag{border-radius:2px;background:#1769aa}.section-head h2{font-size:27px}.card{border:1px solid #dce1e6;border-radius:5px;box-shadow:none;background:#fff}.card h3{font-size:21px}.primary{background:#1769aa;color:#fff;border-radius:3px}.secondary,.iconbtn{background:#fff;color:#253545;border:1px solid #cbd3dc;border-radius:3px}.search input{background:#fff;border-radius:3px;border-color:#cbd3dc;color:#17212b}.category button{border:1px solid #d3dbe3;border-radius:3px;background:#fff;color:#42505e}.category button.active{background:#172f46;color:#fff;border-color:#172f46}.dalzon{border-radius:5px;background:#e8eff5;border:1px solid #d3dfe9}.footer{background:#152536}.notice{background:#edf1f4;color:#5c6873}.mobile-menu{display:inline-flex}.desktop-more{font-size:23px;line-height:1;padding:5px 12px}.login-trigger{font-weight:700}.menu-popover{position:fixed;right:18px;top:76px;z-index:80;width:245px;padding:7px;background:#fff;border:1px solid #d7dee5;box-shadow:0 12px 35px #14283d22;border-radius:5px}.menu-popover[hidden]{display:none}.menu-popover button{display:block;width:100%;text-align:left;padding:12px;border:0;background:#fff;color:#243444}.auth-overlay,.ad-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#0c1725a8}.auth-overlay.open,.ad-overlay.open{display:flex}.auth-panel{width:min(100%,430px);background:#fff;color:#17212b;border-radius:6px;padding:28px;position:relative}.auth-close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:29px}.auth-panel h2{font:700 32px Georgia,serif}.auth-intro,.auth-status{color:#64717d;font-size:13px}.auth-panel label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}.auth-panel input{width:100%;padding:12px;border:1px solid #cbd3dc;border-radius:3px;color:#17212b;background:#fff}.auth-submit{width:100%;margin-top:18px;padding:12px}.ad-dialog{width:min(100%,520px);position:relative;background:#fff;color:#17212b;border-radius:5px;overflow:hidden}.ad-top{display:flex;justify-content:space-between;padding:13px 18px;background:#edf2f6;color:#586675;font-size:10px;font-weight:800;letter-spacing:1px}.ad-main{padding:32px 28px 35px}.ad-brand{font:700 30px Georgia,serif;color:#1769aa}.ad-brand small{display:block;font:700 10px Arial,sans-serif;color:#687887}.ad-main h2{font:700 30px Georgia,serif;margin:23px 0 8px}.ad-main p{color:#5f6c78}.ad-cta{display:inline-block;text-decoration:none;padding:12px 18px;margin-top:12px}.ad-dismiss{position:absolute;right:13px;bottom:12px;border:1px solid #d3dbe3;background:#fff;color:#253545;padding:7px 12px}.ad-dismiss:disabled{opacity:.45;cursor:wait}.ad-progress{height:3px;background:#e7edf2}.ad-progress span{display:block;height:100%;width:0;background:#1769aa}@media(max-width:800px){.links{display:none}.desktop-more{display:none}.nav-actions .login-trigger{padding:8px 10px}.nav-actions .install{display:none}}@media(min-width:801px){.mobile-menu{display:none}}
-/* Identité éditoriale et Liquid Glass — version sobre */
-:root{color-scheme:dark;--bg:#081321;--panel:rgba(17,32,50,.78);--panel2:rgba(26,46,68,.82);--text:#f2f6fa;--muted:#a9b7c6;--line:rgba(190,211,230,.15);--blue:#65b8ee;--cyan:#9bd5f5;--shadow:0 18px 48px rgba(0,0,0,.22)}
-body{background:radial-gradient(ellipse at 50% -25%,rgba(57,113,157,.25),transparent 48%),#081321;font-family:Inter,Arial,Helvetica,sans-serif;font-style:normal;letter-spacing:0}
-h1,h2,h3,p,a,button,span,small,strong,em{font-style:normal}
-.header{background:rgba(8,19,33,.72);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border-bottom:1px solid rgba(210,230,245,.13)}
-.brand{font-family:Inter,Arial,sans-serif;font-size:19px;font-weight:750;letter-spacing:-.55px}
-.brand img{width:40px;height:40px}
-.hero{border:0}
-.hero h1,.section-head h2,.card h3,.modal-content h2,.dalzon h2,.auth-panel h2,.ad-main h2{font-family:Inter,Arial,Helvetica,sans-serif;letter-spacing:-.7px;font-style:normal}
-.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;font-weight:760;max-width:790px}
-.hero h1 span{color:#83c9f3}
-.hero p{font-size:16px;line-height:1.75;max-width:650px}
-.eyebrow{font-size:11px;letter-spacing:1.25px;font-weight:750}
-.primary,.secondary,.iconbtn,.category button,.search input,.react,.menu-popover,.auth-panel,.ad-dialog,.modal-box,.card,.feature,.info-card,.dalzon,.ad-slot,.ad-inline{border-radius:14px}
-.primary{background:linear-gradient(135deg,#5bb5ed,#9bd8fa);color:#071727;border:1px solid rgba(255,255,255,.32);box-shadow:0 5px 18px rgba(56,157,220,.17);font-weight:750}
-.secondary,.iconbtn{background:rgba(255,255,255,.055);border:1px solid rgba(205,225,242,.18);color:var(--text);backdrop-filter:blur(14px)}
-.feature{border:1px solid rgba(205,225,242,.16);box-shadow:0 16px 40px rgba(0,0,0,.18)}
-.card,.info-card{background:linear-gradient(145deg,rgba(24,43,64,.88),rgba(13,27,43,.82));border:1px solid rgba(205,225,242,.13);box-shadow:0 10px 28px rgba(0,0,0,.12)}
-.card:hover{transform:translateY(-2px);border-color:rgba(111,190,238,.48)}
-.tag{border-radius:6px;background:#174d72;color:#d8f1ff}
-.read{color:#9bd8fa}
-.category button.active{background:rgba(65,151,205,.2);border-color:rgba(115,195,239,.45);color:#d7f1ff}
-.search input{background:rgba(255,255,255,.055);border-color:rgba(205,225,242,.17)}
-.dalzon{background:linear-gradient(125deg,rgba(24,67,99,.72),rgba(15,34,53,.78));border:1px solid rgba(139,200,236,.2);backdrop-filter:blur(18px)}
-.modal{background:rgba(2,9,17,.72);backdrop-filter:blur(12px)}
-.modal-box,.auth-panel,.ad-dialog{background:rgba(13,29,46,.96);color:#f2f6fa;border:1px solid rgba(205,225,242,.18);box-shadow:0 24px 80px rgba(0,0,0,.4)}
-.menu-popover{background:rgba(14,30,47,.96);border:1px solid rgba(205,225,242,.18);backdrop-filter:blur(24px)}
-.menu-popover button{background:transparent;color:#edf5fb}
-.menu-popover button:hover{background:rgba(255,255,255,.07)}
-.auth-panel input{background:rgba(255,255,255,.07);color:#f2f6fa;border-color:rgba(205,225,242,.2)}
-.auth-intro,.auth-status,.modal-content .notice{color:#b4c2cf}
-.notice{background:rgba(255,255,255,.07)}
-.ad-slot{background:linear-gradient(120deg,rgba(25,67,99,.78),rgba(13,29,46,.84));border-color:rgba(139,200,236,.2)}
-.ad-inline{background:rgba(255,255,255,.045);border-color:rgba(139,200,236,.25)}
-.ad-top{background:rgba(255,255,255,.07);color:#bdcbd8}
-.ad-dismiss{background:rgba(255,255,255,.08);color:#f2f6fa;border-color:rgba(205,225,242,.2);border-radius:9px}
-.ad-main h2{color:#f2f6fa}
-body.light{color-scheme:light;--bg:#f3f6f9;--panel:rgba(255,255,255,.82);--panel2:#eaf1f6;--text:#172636;--muted:#607181;--line:rgba(37,63,85,.14);background:radial-gradient(ellipse at 50% -25%,#d9efff,transparent 48%),#f3f6f9}
-body.light .header{background:rgba(247,250,252,.78);border-color:rgba(37,63,85,.12)}
-body.light .card,body.light .info-card{background:rgba(255,255,255,.82);border-color:rgba(37,63,85,.13)}
-body.light .secondary,body.light .iconbtn,body.light .search input{background:rgba(255,255,255,.7);color:#172636}
-body.light .dalzon{background:linear-gradient(125deg,rgba(225,242,253,.9),rgba(246,250,253,.9))}
-body.light .menu-popover,body.light .menu-popover button{background:rgba(255,255,255,.96);color:#172636}
-body.light .auth-panel,body.light .ad-dialog,body.light .modal-box{background:rgba(255,255,255,.97);color:#172636}
-body.light .auth-panel input{background:#fff;color:#172636}
-body.light .ad-main h2{color:#172636}
-@media(max-width:800px){.header{background:rgba(8,19,33,.84)}.nav-actions{gap:7px}}
-
-/* Liquid Glass media concept */:root{--bg:#071727;--panel:rgba(12,31,49,.78);--text:#f4f8fb;--muted:#aebdca;--line:rgba(194,220,239,.16);--blue:#67bce9;--cyan:#b4e7ff;--shadow:0 18px 48px rgba(0,0,0,.22)}body{background:radial-gradient(ellipse at 50% -20%,rgba(60,130,174,.24),transparent 48%),#071727;font-style:normal}.header{background:rgba(7,23,39,.76);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border-bottom:1px solid var(--line)}.brand{gap:12px;font-weight:800;letter-spacing:-.7px;font-size:22px}.brand img{width:44px;height:44px;border-radius:13px;box-shadow:0 5px 20px rgba(69,166,218,.2)}.concept-note{text-align:center;padding:7px 12px;background:rgba(67,145,190,.09);border-bottom:1px solid rgba(194,220,239,.12);color:#9fcbe2;font-size:10px;font-weight:750;letter-spacing:1.1px}.hero{background:linear-gradient(135deg,rgba(20,53,77,.72),rgba(9,27,44,.46));border:1px solid rgba(195,224,243,.16);border-radius:24px;padding:clamp(26px,5vw,58px);backdrop-filter:blur(20px);box-shadow:var(--shadow)}.hero h1,.section-head h2,.card h3,.feature h3{font-style:normal;letter-spacing:-.8px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.05;font-weight:800}.hero h1 span{color:#8bd5f7}.hero p{max-width:680px;color:#bdcbd6;font-size:17px;line-height:1.75}button,.card,.feature,.info-card,.search input{transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}.primary{background:linear-gradient(135deg,#66bce9,#a8e2fb);color:#071727;border:1px solid rgba(255,255,255,.3);border-radius:12px;font-weight:800;box-shadow:0 7px 20px rgba(63,157,207,.2)}.secondary,.iconbtn{background:rgba(255,255,255,.055);border:1px solid rgba(208,231,246,.18);border-radius:12px;color:var(--text);backdrop-filter:blur(14px)}.card,.feature,.info-card{background:linear-gradient(145deg,rgba(22,47,68,.88),rgba(10,27,43,.86));border:1px solid rgba(195,224,243,.14);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.15)}.card:hover,.feature:hover{transform:translateY(-2px);border-color:rgba(112,197,239,.4)}.search input{background:rgba(255,255,255,.055);border:1px solid rgba(195,224,243,.17);border-radius:12px;color:var(--text)}.menu-popover{background:rgba(10,29,46,.96);border:1px solid rgba(195,224,243,.18);backdrop-filter:blur(22px);border-radius:15px}.ad-dialog,.modal-box,.auth-panel{background:rgba(10,28,45,.97);border:1px solid rgba(195,224,243,.18);border-radius:18px;backdrop-filter:blur(24px)}body.light{--bg:#eef4f8;--text:#142536;--muted:#647789;--line:rgba(34,64,87,.15);background:radial-gradient(ellipse at 50% -20%,#d5eaf6,transparent 48%),#eef4f8}body.light .header{background:rgba(244,249,252,.82)}body.light .hero{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(228,241,249,.82))}body.light .hero p{color:#536b7e}body.light .card,body.light .feature,body.light .info-card{background:rgba(255,255,255,.88)}body.light .secondary,body.light .iconbtn{color:#142536;background:rgba(255,255,255,.72)}body.light .concept-note{color:#315e78;background:rgba(90,157,194,.1)}@media(max-width:700px){.brand{font-size:20px}.hero{border-radius:18px}.hero p{font-size:15px}}
+:root{color-scheme:dark;--bg1:#0B3B92;--bg2:#061A44;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--line:rgba(255,255,255,.16);--text:#fff;--muted:#B9CBEF;--blue:#1A6BFF;--cyan:#6FD0FF;--shadow:0 14px 36px rgba(0,10,35,.25);--header:#082b70}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:165px}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 92% 4%,rgba(111,208,255,.28),transparent 32%),linear-gradient(180deg,var(--bg1),var(--bg2));padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:30;background:var(--header);box-shadow:0 7px 22px rgba(0,0,0,.2);padding:calc(8px + env(safe-area-inset-top)) 12px 9px;border-bottom:1px solid var(--line)}
+.header-inner,.nav-wrap,.content{width:min(100%,480px);margin-inline:auto}
+.brand-row{display:flex;align-items:center;gap:10px;min-height:66px}
+.logo-ring{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.logo-ring img{width:100%;height:100%;object-fit:contain;padding:2px}
+.brand-copy{min-width:0;flex:1}
+.brand-name{font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-1px}
+.brand-sub{font-size:11px;line-height:1.25;color:#e3edff;max-width:190px;margin-top:3px}
+.brand-divider{height:44px;width:1px;background:rgba(255,255,255,.28);flex:0 0 1px}
+.actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.action-btn{height:42px;min-width:42px;padding:0 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.09);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:700}
+.action-btn.round{width:42px;padding:0;border-radius:50%;font-size:20px}
+.action-btn svg,.tab svg,.search-toggle svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-row{display:flex;align-items:center;gap:6px;margin-top:9px;padding:5px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.075)}
+.tabs{display:flex;align-items:stretch;gap:2px;flex:1;min-width:0}
+.tab{flex:1;min-width:0;border:0;border-radius:13px;background:transparent;color:var(--muted);padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;white-space:nowrap}
+.tab svg{width:19px;height:19px}
+.tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.search-toggle{width:38px;height:42px;flex:0 0 38px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;color:var(--text)}
+.search-panel{width:min(100%,480px);margin:8px auto 0}
+.search-panel[hidden]{display:none}
+.search-panel input{width:100%;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);padding:13px 15px;color:var(--text)}
+.search-panel input::placeholder{color:var(--muted)}
+.content{padding:17px 14px 28px;min-height:60vh}
+.view[hidden]{display:none}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(16px)}
+.hero-card{position:relative;margin:2px 0 25px}
+.visual{position:relative;min-height:205px;overflow:hidden;background:radial-gradient(circle at 78% 24%,rgba(111,208,255,.48),transparent 24%),linear-gradient(135deg,#1a6bff 0%,#0b3b92 52%,#061a44 100%)}
+.visual:before,.thumb:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:13px 13px;opacity:.32}
+.visual:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}
+.hero-content{padding:18px 18px 17px}
+.kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--cyan);font-size:11px;font-weight:800}
+.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:9px;background:var(--blue);color:white;font-size:11px;font-weight:800}
+.hero-title{font-size:25px;line-height:1.16;letter-spacing:-.6px;font-weight:800;margin:12px 0 8px}
+.summary{color:var(--muted);margin:0;font-size:13px;line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:9px;margin-top:16px}
+.primary{border:0;border-radius:13px;background:var(--blue);padding:11px 15px;color:#fff;font-size:13px;font-weight:800}
+.icon-action{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.icon-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.section{margin:25px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:13px}
+.section-label{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:10px;font-weight:800}
+.section-label:before{content:"";width:23px;height:3px;border-radius:5px;background:var(--blue)}
+.section-title{font-size:21px;line-height:1.2;font-weight:800;margin:5px 0 2px;letter-spacing:-.4px}
+.section-sub{font-size:12px;color:var(--muted);margin:0}
+.more{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap}
+.story-list{display:grid;gap:10px}
+.story-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 8px 22px rgba(0,10,35,.13);cursor:pointer}
+.thumb{position:relative;width:104px;height:88px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 75% 25%,rgba(111,208,255,.5),transparent 28%),linear-gradient(145deg,#1a6bff,#08265f)}
+.thumb.play:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:white;color:#1256c5;display:grid;place-items:center;padding-left:3px;font-size:15px;box-shadow:0 5px 14px #001c4b55}
+.story-meta{font-size:10px;color:var(--cyan);font-weight:750;margin-bottom:3px}
+.story-title{font-size:14px;line-height:1.3;font-weight:800;margin:0 0 4px}
+.story-date{font-size:10px;color:var(--muted)}
+.story-desc{font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0 0}
+.story-link{display:inline-block;margin-top:7px;color:#a9dfff;font-size:11px;font-weight:800}
+.empty{padding:28px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px}
+.schedule{display:grid;gap:9px}
+.schedule-item{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.time{min-width:58px;color:var(--cyan);font-weight:850;font-size:14px;font-variant-numeric:tabular-nums}
+.program{font-size:14px;font-weight:750}
+.view-heading{margin:5px 0 15px}
+.view-heading h1{font-size:25px;line-height:1.15;margin:4px 0;font-weight:800}
+.view-heading p{font-size:12px;color:var(--muted);margin:0}
+.footer{width:min(100%,480px);margin:0 auto;padding:20px 12px calc(20px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;padding:14px;background:rgba(1,9,28,.72);backdrop-filter:blur(9px)}
+.modal.open{display:flex}
+.modal-box{width:min(100%,480px);max-height:min(88vh,850px);overflow:auto;border:1px solid var(--line);border-radius:23px;background:#08265f;box-shadow:0 25px 80px rgba(0,0,0,.45)}
+.modal-visual{height:150px;position:relative;background:radial-gradient(circle at 75% 25%,rgba(111,208,255,.5),transparent 28%),linear-gradient(135deg,#1a6bff,#061a44)}
+.modal-content{padding:18px}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.close{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.1);font-size:21px;line-height:1}
+.modal-content h2{font-size:23px;line-height:1.2;margin:10px 0 7px}
+.modal-date{font-size:11px;color:var(--muted)}
+.modal-body{font-size:14px;line-height:1.75;margin:15px 0;color:#e4edff}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.secondary{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:10px 13px;font-size:12px;font-weight:750}
+.toast{position:fixed;z-index:100;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#fff;color:#12305d;padding:10px 15px;border-radius:30px;font-size:12px;font-weight:800;box-shadow:var(--shadow);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.login-form{display:grid;gap:10px;margin-top:15px}
+.login-form label{font-size:12px;font-weight:750}
+.login-form input{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:12px;color:var(--text)}
+.login-message{font-size:12px;color:var(--cyan);margin:12px 0 0}
+body.light{color-scheme:light;--bg1:#eaf3ff;--bg2:#f7faff;--panel:rgba(255,255,255,.88);--panel2:#fff;--line:rgba(20,54,100,.14);--text:#10264a;--muted:#536b8e;--header:#fff;--shadow:0 12px 30px rgba(30,75,130,.10);background:radial-gradient(ellipse at 92% 4%,rgba(26,107,255,.13),transparent 32%),linear-gradient(180deg,var(--bg1),var(--bg2))}
+body.light .brand-sub{color:#536b8e}
+body.light .action-btn,body.light .more,body.light .icon-action,body.light .secondary{background:rgba(15,70,150,.06);color:var(--text)}
+body.light .modal-box{background:#fff}
+body.light .modal-body{color:#243d62}
+body.light .login-form input{background:#fff;color:var(--text)}
+body.light .search-panel input{background:#fff;color:var(--text)}
+@media(max-width:439px){.brand-row{gap:8px}.logo-ring{width:56px;height:56px;flex-basis:56px}.brand-name{font-size:30px}.brand-sub{font-size:10px;max-width:150px}.brand-divider{display:none}.action-btn.login{width:42px;min-width:42px;padding:0;border-radius:50%;font-size:0}.action-btn.login svg{width:20px;height:20px}.actions{gap:5px}.tab{font-size:9px}.tab svg{width:18px;height:18px}.nav-row{gap:2px;padding:4px}.search-toggle{width:34px;flex-basis:34px}}
+@media(min-width:600px){.content{padding-top:22px}.modal{align-items:center}.hero-title{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="topline"><div class="shell"><span>ÉDITION NUMÉRIQUE</span><span id="today"></span></div></div>
-<header class="header"><div class="shell nav">
-<a class="brand" href="#" aria-label="RTNC — maquette indépendante"><img src="./icon.svg" alt="Symbole original de la maquette"><span>RTNC</span></a>
-<nav class="links" aria-label="Navigation principale"><button class="active" data-scroll="home">Accueil</button><button data-scroll="news">Actualités</button><button data-filter="IA">Intelligence artificielle</button><button data-scroll="dalzon">Dalzon Entreprise</button><button data-scroll="footer">À propos</button></nav>
-<div class="nav-actions"><button class="iconbtn login-trigger" data-login aria-label="Connexion">Connexion</button><button class="iconbtn" id="theme" aria-label="Changer de thème"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="primary install" id="install">Installer l’application</button><button class="iconbtn desktop-more" id="moreMenuDesktop" aria-label="Plus d’options">⋯</button><button class="iconbtn mobile-menu" id="moreMenu" aria-label="Ouvrir le menu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button></div>
-</div></header>
-<div class="concept-note">DÉMONSTRATION VISUELLE INDÉPENDANTE — NON AFFILIÉE À LA RTNC</div>
-<main id="home" class="shell">
-<section class="hero"><div class="eyebrow">MAQUETTE INDÉPENDANTE · NON OFFICIELLE</div><h1>Le journal de <span>l’actualité.</span></h1><p>Suivez les informations, les reportages et les sujets qui font l’actualité en République démocratique du Congo et dans le monde.</p><div class="hero-actions"><button class="primary" data-scroll="news">Explorer les actualités&nbsp; →</button><button class="secondary" data-scroll="dalzon">Découvrir Dalzon Entreprise</button></div></section>
+<header class="site-header">
+ <div class="header-inner">
+  <div class="brand-row">
+   <div class="logo-ring"><img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" alt="Logo RTNC"></div>
+   <div class="brand-copy"><div class="brand-name">RTNC</div><div class="brand-sub">Radio Télévision Nationale Congolaise</div></div>
+   <div class="brand-divider" aria-hidden="true"></div>
+   <div class="actions">
+    <button class="action-btn login" id="loginOpen" aria-label="Connexion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span>Connexion</span></button>
+    <button class="action-btn round" id="themeToggle" aria-label="Activer le thème clair" title="Changer de thème">☼</button>
+    <button class="action-btn round" id="copyPage" aria-label="Copier le lien de la page" title="Copier le lien">⋯</button>
+   </div>
+  </div>
+  <div class="nav-row">
+   <nav class="tabs" aria-label="Navigation principale">
+    <button class="tab active" data-tab="accueil" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+    <button class="tab" data-tab="actualites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v15H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Actualités</span></button>
+    <button class="tab" data-tab="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Vidéos</span></button>
+    <button class="tab" data-tab="radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Radio</span></button>
+    <button class="tab" data-tab="television"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m8 22 4-4 4 4"/></svg><span>Télévision</span></button>
+   </nav>
+   <button class="search-toggle" id="searchToggle" aria-label="Ouvrir la recherche" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+  </div>
+  <div class="search-panel" id="searchPanel" hidden><input id="searchInput" type="search" placeholder="Rechercher un article, une vidéo ou un guide…" aria-label="Rechercher dans les contenus"></div>
+ </div>
+</header>
 
-<section aria-label="À la une"><div class="section-head"><div><div class="eyebrow">SÉLECTION ÉDITORIALE</div><h2>À la une</h2></div><span class="muted">Les sujets à suivre</span></div><div class="feature-grid" id="featured"></div></section>
-<section id="news"><div class="section-head"><div><div class="eyebrow">LE FIL DE L'INFORMATION</div><h2>Dernières actualités</h2></div><span class="muted" id="count"></span></div>
-<div class="toolbar"><label class="search"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><input id="search" type="search" placeholder="Rechercher un sujet, une technologie..." aria-label="Rechercher"></label><button class="secondary" id="savedOnly"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Favoris</button></div>
-<div class="category" id="categories"><button class="active" data-cat="Tout">Tout</button><button data-cat="Intelligence artificielle">Intelligence artificielle</button><button data-cat="Cybersécurité">Cybersécurité</button><button data-cat="Innovation">Innovation</button><button data-cat="Smartphones">Smartphones</button><button data-cat="Science">Science</button><button data-cat="Dalzon Entreprise">Dalzon Entreprise</button></div>
-<div class="grid" id="articles"></div></section>
+<main class="content">
+ <section class="view" id="view-accueil" aria-label="Accueil">
+  <article class="card hero-card" data-open="lead">
+   <div class="visual" aria-hidden="true"></div>
+   <div class="hero-content">
+    <div class="kicker"><span class="pill">Dalzon Entreprise</span><span>À la une</span></div>
+    <h1 class="hero-title">Dalzon Entreprise : construire des solutions numériques utiles</h1>
+    <p class="summary">Programmation, éducation numérique et innovation : la vision d'une entreprise technologique née à Goma.</p>
+    <div class="hero-actions">
+     <button class="primary" data-open="lead">Lire l'article →</button>
+     <button class="icon-action" data-save="lead" aria-label="Enregistrer l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
+     <button class="icon-action" data-share="lead" aria-label="Partager l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7 7.4 4.5"/></svg></button>
+    </div>
+   </div>
+  </article>
 
-<section aria-label="Guides et culture numérique">
-<div class="section-head"><div><div class="eyebrow">COMPRENDRE LE NUMÉRIQUE</div><h2>Guides et culture technologique</h2></div><span class="muted">Les essentiels à connaître</span></div>
-<div class="info-grid">
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><h3>Protéger ses comptes</h3><p>Utilisez un mot de passe unique, activez les protections supplémentaires et ne partagez jamais vos codes de connexion.</p></article>
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="9" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><h3>Comprendre l'intelligence artificielle</h3><p>Vérifiez les réponses des outils d'IA, protégez vos informations personnelles et gardez un regard critique sur les contenus générés.</p></article>
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4m-3 14h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><h3>Bien utiliser son smartphone</h3><p>Installez les mises à jour, vérifiez les autorisations des applications et téléchargez depuis des sources fiables.</p></article>
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19-5-5-5-14 0-19Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div><h3>Le numérique en Afrique</h3><p>Les compétences digitales, les infrastructures et l'entrepreneuriat technologique participent à la transformation des économies africaines.</p></article>
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.8.55 1 1.25 1 2.25h6c0-1 .2-1.7 1-2.25A7 7 0 0 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Innover au quotidien</h3><p>Une innovation utile répond à un besoin réel, tient compte des utilisateurs et améliore progressivement l'expérience.</p></article>
-<article class="info-card"><div class="symbol"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11v5c4 3 8 3 12 0v-5m4-2v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><h3>Apprendre la programmation</h3><p>Commencez par les bases du web, pratiquez avec de petits projets et documentez les problèmes que vous résolvez.</p></article>
-</div></section><section class="dalzon" id="dalzon"><div><div class="eyebrow">LA TECHNOLOGIE AU SERVICE DE L'AVENIR</div><h2>Les actualités de DALZON ENTREPRISE</h2><p>Retrouvez les annonces, les projets, les événements et les réalisations de DALZON ENTREPRISE, acteur de l'innovation et de l'éducation numérique à Goma.</p></div><a class="primary" style="text-decoration:none;padding:13px 17px;border-radius:12px;white-space:nowrap" href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener">Visiter Dalzon Entreprise ↗</a></section>
+  <section class="section">
+   <div class="section-head"><div><div class="section-label">Comprendre le numérique</div><h2 class="section-title">Guides et culture technologique</h2><p class="section-sub">Les essentiels à connaître</p></div><button class="more" data-go="actualites">Voir plus →</button></div>
+   <div class="story-list" id="homeGuides"></div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="section-label">Dernières nouvelles</div><h2 class="section-title">Actualités</h2></div><button class="more" data-go="actualites">Voir plus →</button></div>
+   <div class="story-list" id="homeNews"></div>
+  </section>
+ </section>
+
+ <section class="view" id="view-actualites" hidden>
+  <div class="view-heading"><div class="section-label">Information et apprentissage</div><h1>Actualités et guides</h1><p>Articles, dossiers et conseils pratiques.</p></div>
+  <div class="story-list" id="allNews"></div>
+ </section>
+
+ <section class="view" id="view-videos" hidden>
+  <div class="view-heading"><div class="section-label">À regarder</div><h1>Vidéos</h1><p>Reportages et formats pour comprendre les enjeux du numérique.</p></div>
+  <div class="story-list" id="allVideos"></div>
+ </section>
+
+ <section class="view" id="view-radio" hidden>
+  <div class="view-heading"><div class="section-label">À écouter</div><h1>Programmes radio</h1><p>La grille des rendez-vous de la journée.</p></div>
+  <div class="schedule">
+   <div class="schedule-item"><span class="time">06:00</span><span class="program">Journal du matin</span></div>
+   <div class="schedule-item"><span class="time">08:30</span><span class="program">Économie et entreprises</span></div>
+   <div class="schedule-item"><span class="time">12:00</span><span class="program">Journal de midi</span></div>
+   <div class="schedule-item"><span class="time">18:00</span><span class="program">Le numérique au quotidien</span></div>
+   <div class="schedule-item"><span class="time">20:00</span><span class="program">Journal du soir</span></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-television" hidden>
+  <div class="view-heading"><div class="section-label">À l’écran</div><h1>Programmes télévision</h1><p>Les rendez-vous annoncés pour la soirée.</p></div>
+  <div class="schedule">
+   <div class="schedule-item"><span class="time">19:00</span><span class="program">Journal télévisé</span></div>
+   <div class="schedule-item"><span class="time">19:30</span><span class="program">Magazine culturel</span></div>
+   <div class="schedule-item"><span class="time">20:15</span><span class="program">Reportage</span></div>
+   <div class="schedule-item"><span class="time">21:00</span><span class="program">Débat du soir</span></div>
+  </div>
+ </section>
 </main>
-<footer class="footer" id="footer"><div class="shell"><div class="footer-row"><div><a class="brand" href="#"><img src="./icon.svg" alt=""><span>GOMA<em>VILLE</em>TECH</span></a><p>Un regard clair sur les technologies qui changent le monde.</p></div><div><strong>Édité par DALZON ENTREPRISE</strong><p>Goma, Nord-Kivu, République démocratique du Congo</p><a href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener">dalzonentreprise.dalzonshule.com</a></div></div><div class="notice">GomaVilleTech est un média éditorial. Les articles externes renvoient vers leurs sources d'origine. Les actualités de démonstration doivent être remplacées ou validées par la rédaction avant publication officielle. Les favoris et préférences sont enregistrés sur cet appareil.</div><p>© <span id="year"></span> GomaVilleTech — Une initiative de DALZON ENTREPRISE.</p></div></footer>
-<div class="menu-popover" id="menuPopover" hidden><button data-login>Connexion / Espace membre</button><button data-saved-menu>Mes articles enregistrés</button><button data-share>Partager GomaVilleTech</button><button data-scroll="footer">À propos du média</button></div>
-<div class="auth-overlay" id="authOverlay" aria-hidden="true"><section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="auth-close" data-auth-close aria-label="Fermer">×</button><div class="eyebrow">ESPACE LECTEUR</div><h2 id="authTitle">Connexion</h2><p class="auth-intro">La lecture des actualités reste libre. L’espace membre est facultatif.</p><form id="loginForm"><label for="loginEmail">Adresse e-mail</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required><label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button class="primary auth-submit" type="submit">Se connecter</button></form><p class="auth-status" id="authStatus">Le service de comptes doit encore être relié à une authentification sécurisée. Ne saisissez pas votre mot de passe ici pour le moment.</p></section></div>
-<div class="ad-overlay" id="adOverlay" aria-hidden="true"><section class="ad-dialog" role="dialog" aria-modal="true" aria-labelledby="adTitle"><div class="ad-top"><span>PUBLICITÉ · CONTENU SPONSORISÉ</span><span id="adCountdown">Fermeture dans 6 s</span></div><div class="ad-main"><div class="ad-brand">TESTE <small>par DALZON ENTREPRISE</small></div><h2 id="adTitle">Découvrez la plateforme TESTE</h2><p>Consultez sa présentation et ses fonctionnalités sur le site officiel.</p><a class="primary ad-cta" href="https://teste.dalzonshule.com/" target="_blank" rel="noopener">Découvrir TESTE ↗</a></div><button class="ad-dismiss" id="adDismiss" disabled>× <span>Patientez…</span></button><div class="ad-progress"><span id="adProgress"></span></div></section></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="iconbtn close" id="close" aria-label="Fermer"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div id="modalBody"></div></div></div>
+<footer class="footer">RTNC — Radio Télévision Nationale Congolaise · © 2026</footer>
+
+<div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="modal-visual" aria-hidden="true"></div>
+  <div class="modal-content">
+   <div class="modal-top"><span class="pill" id="modalCategory"></span><button class="close" id="modalClose" aria-label="Fermer la fenêtre">×</button></div>
+   <h2 id="modalTitle"></h2><div class="modal-date" id="modalDate"></div>
+   <div class="modal-body" id="modalBody"></div>
+   <div class="modal-actions"><button class="primary" id="modalSave">Enregistrer</button><button class="secondary" id="modalShare">Partager</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <div class="modal-box"><div class="modal-content">
+  <div class="modal-top"><span class="pill">Espace abonnés</span><button class="close" id="loginClose" aria-label="Fermer la fenêtre">×</button></div>
+  <h2 id="loginTitle">Connexion</h2>
+  <form class="login-form" id="loginForm" novalidate>
+   <div><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com"></div>
+   <div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
+   <button class="primary" type="submit">Se connecter</button>
+  </form>
+  <p class="login-message" id="loginMessage" role="status"></p>
+ </div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const stories=[
-{id:1,cat:"Intelligence artificielle",title:"L'intelligence artificielle transforme déjà les usages numériques",desc:"Des assistants capables de comprendre des demandes complexes aux outils de création, l'IA s'installe progressivement dans le quotidien.",date:"18 décembre 2026",source:"Dossier GomaVilleTech",image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000&q=85",body:"L'intelligence artificielle évolue rapidement. Elle accompagne désormais la recherche d'information, la création de contenus, l'analyse de données et le développement logiciel. Pour les utilisateurs, l'enjeu est d'apprendre à vérifier les résultats, protéger leurs données et garder le contrôle des décisions. Pour les entreprises et les écoles, elle ouvre des possibilités de productivité et d'apprentissage à condition d'être utilisée de manière responsable.",featured:true},
-{id:2,cat:"Cybersécurité",title:"La cybersécurité devient une priorité face aux nouvelles menaces",desc:"La progression des outils automatisés renforce l'importance des mises à jour, de la protection des comptes et de la sensibilisation.",date:"21 décembre 2026",source:"Reuters",url:"https://www.reuters.com/technology/poland-tells-state-firms-boost-cybersecurity-spending-amid-growing-threats-2026-12-21/",image:"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80",body:"Les autorités et les entreprises renforcent leurs efforts de cybersécurité alors que les menaces numériques gagnent en complexité. Les bonnes pratiques restent essentielles : installer les mises à jour, utiliser des mots de passe uniques, activer l'authentification à plusieurs facteurs lorsqu'elle est disponible et se méfier des messages inattendus. Cette actualité s'inscrit dans un mouvement international de renforcement de la résilience numérique."},
-{id:3,cat:"Innovation",title:"Les nouveaux appareils cherchent une place au-delà du smartphone",desc:"Les entreprises explorent de nouveaux formats connectés et des expériences centrées sur les assistants intelligents.",date:"23 septembre 2026",source:"Reuters",url:"https://www.reuters.com/business/meta-expected-unveil-smart-glasses-without-camera-privacy-concerns-grow-2026-09-23/",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80",body:"Le secteur technologique expérimente de nouvelles façons d'interagir avec les services numériques : lunettes connectées, petits appareils intelligents et interfaces vocales. Les questions de confidentialité, d'autonomie et d'utilité réelle restent déterminantes pour leur adoption.",featured:true},
-{id:4,cat:"Cybersécurité",title:"L'IA ouvre de nouvelles pistes pour détecter les failles logicielles",desc:"Les outils d'analyse assistés par IA attirent l'attention des équipes chargées de sécuriser les logiciels.",date:"16 décembre 2026",source:"MarketWatch",url:"https://www.marketwatch.com/story/google-unveils-new-ai-cybersecurity-model-that-it-says-is-so-powerful-you-arent-allowed-to-use-it-614789e0",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",body:"Les outils d'intelligence artificielle peuvent aider les spécialistes à repérer des erreurs dans les logiciels et à prioriser les correctifs. Leur usage exige toutefois des contrôles humains, des tests rigoureux et une divulgation responsable des vulnérabilités."},
-{id:5,cat:"Smartphones",title:"Les smartphones évoluent vers des expériences pilotées par des agents IA",desc:"Les fabricants cherchent à faire du téléphone un assistant capable d'enchaîner plusieurs tâches utiles.",date:"9 décembre 2026",source:"China Daily",url:"https://www.chinadailyasia.com/",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80",body:"Les fonctions d'intelligence artificielle deviennent un axe important de différenciation des smartphones. Au-delà des performances et des appareils photo, les fabricants explorent des assistants capables d'aider à organiser des tâches. La protection des données et la transparence sur les actions réalisées restent des critères essentiels."},
-{id:6,cat:"Dalzon Entreprise",title:"DALZON ENTREPRISE : construire des solutions numériques utiles",desc:"Programmation, éducation numérique et innovation : la vision d'une entreprise technologique née à Goma.",date:"À la une",source:"DALZON ENTREPRISE",image:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80",body:"DALZON ENTREPRISE est une initiative technologique basée à Goma, en République démocratique du Congo. Ses domaines d'intérêt comprennent l'informatique, la programmation, l'intelligence artificielle, la robotique, les réseaux, les applications web et mobiles, ainsi que l'éducation numérique. Cette rubrique accueillera les annonces officielles, les projets, les réalisations et les événements de l'entreprise.",featured:true}
+"use strict";
+const articles = [
+ {id:"lead",type:"À la une",category:"Dalzon Entreprise",title:"Dalzon Entreprise : construire des solutions numériques utiles",date:"À la une",summary:"Programmation, éducation numérique et innovation : la vision d'une entreprise technologique née à Goma.",body:"Née à Goma, Dalzon Entreprise développe des logiciels, forme des jeunes à la programmation et conçoit des outils numériques pour les écoles et les petites structures. Son objectif : proposer des solutions simples, fiables et adaptées au contexte local."},
+ {id:"python",type:"Guide",category:"Guide",title:"Apprendre à programmer avec Python",date:"12 min de lecture",summary:"Installez Python, comprenez les variables et les conditions, écrivez vos premières fonctions, puis réalisez un petit projet concret. Quinze minutes par jour suffisent pour progresser régulièrement.",body:"Pour commencer avec Python, installez une version récente du langage et choisissez un éditeur de code simple. Apprenez d'abord à afficher un message, à stocker une valeur dans une variable et à utiliser les conditions. Passez ensuite aux boucles et aux fonctions. Terminez chaque étape par un petit exercice : calculer une moyenne, convertir une température ou organiser une liste. Une pratique régulière et progressive aide à comprendre les notions et à gagner en autonomie."},
+ {id:"security",type:"Sécurité",category:"Sécurité",title:"Protéger ses comptes en ligne",date:"8 min de lecture",summary:"Utilisez un mot de passe différent pour chaque service, activez la double authentification et ne communiquez jamais un code reçu par message. En cas de doute, passez par le site officiel du service.",body:"La protection des comptes commence par un mot de passe unique et difficile à deviner pour chaque service. Un gestionnaire de mots de passe peut aider à les conserver en sécurité. Activez la double authentification lorsqu'elle est proposée et ne partagez jamais un code de vérification reçu par SMS ou par application. Méfiez-vous des liens inattendus et ouvrez directement le site officiel lorsque vous devez vérifier une demande."},
+ {id:"news-goma",type:"Actualité",category:"Éducation",title:"De nouveaux ateliers de numérique ouverts aux jeunes à Goma",date:"Hier",summary:"Des ateliers de découverte de l'informatique et de la bureautique se tiennent cette semaine. Ils sont ouverts aux élèves et aux jeunes, sans expérience préalable.",body:"Des ateliers de découverte de l'informatique et de la bureautique sont annoncés cette semaine à Goma. Ils s'adressent aux élèves et aux jeunes qui souhaitent acquérir des bases pratiques, même sans expérience préalable. Les séances permettent de se familiariser avec les outils numériques et les usages courants de l'ordinateur."},
+ {id:"news-business",type:"Actualité",category:"Économie",title:"Le numérique aide les petites entreprises à mieux gérer leur activité",date:"Il y a 2 jours",summary:"Beaucoup de commerçants utilisent désormais leur téléphone pour suivre leurs ventes, encaisser des paiements et répondre à leurs clients.",body:"Les outils numériques accessibles sur téléphone facilitent certaines tâches quotidiennes des petites entreprises. Des commerçants s'en servent pour noter les ventes, suivre les paiements et communiquer avec leurs clients. Une utilisation organisée de ces outils peut améliorer le suivi de l'activité et faire gagner du temps."}
 ];
-const $=s=>document.querySelector(s);let activeCat="Tout",savedOnly=false,query="",deferredPrompt=null;
-const saved=()=>{try{return JSON.parse(localStorage.getItem("gvt-saved")||"[]")}catch{return[]}};
-function safeImage(url){return url.includes("gadget")?"https://images.unsplash.com/photo-151 gadget":url}
-function reactions(id){try{return JSON.parse(localStorage.getItem("gvt-reactions")||"{}")[id]||""}catch{return ""}}
-function card(s){let reaction=reactions(s.id);return '<article class="card"><img loading="lazy" src="'+s.image+'" alt="" onerror="this.src=\'./icon.svg\'"><div class="card-body"><div class="meta"><span class="tag">'+s.cat+'</span><span>'+s.date+'</span></div><h3>'+s.title+'</h3><p>'+s.desc+'</p><div class="card-foot"><button class="read" data-open="'+s.id+'">Lire l’article →</button><button class="save" data-save="'+s.id+'" aria-label="Ajouter aux favoris">'+(saved().includes(s.id)?`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`:`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`)+'</button></div><div class="reaction-row"><button class="react '+(reaction==="like"?"active":"")+'" data-react="like" data-id="'+s.id+'"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 8.8c0 5-8.4 10-8.4 10s-8.4-5-8.4-10a4.6 4.6 0 0 1 8.4-2.5 4.6 4.6 0 0 1 8.4 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> J’aime</button><button class="react '+(reaction==="interesting"?"active":"")+'" data-react="interesting" data-id="'+s.id+'"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.8.55 1 1.25 1 2.25h6c0-1 .2-1.7 1-2.25A7 7 0 0 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Intéressant</button></div></div></article>'}
-function render(){let list=stories.filter(s=>(activeCat==="Tout"||s.cat===activeCat)&&(!savedOnly||saved().includes(s.id))&&(!query||(s.title+" "+s.desc+" "+s.cat).toLowerCase().includes(query)));$("#articles").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Aucun article ne correspond à votre recherche.</div>';$("#count").textContent=list.length+" article(s)";document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===activeCat));}
-function renderFeatured(){let picks=stories.filter(s=>s.featured);$("#featured").innerHTML='<article class="feature main"><img src="'+picks[0].image+'" alt=""><div class="feature-content"><span class="tag">'+picks[0].cat+'</span><h3>'+picks[0].title+'</h3><p>'+picks[0].desc+'</p><button class="read" data-open="'+picks[0].id+'">Lire le dossier →</button></div></article><div class="feature-stack">'+picks.slice(1).map(s=>'<article class="feature"><img src="'+s.image+'" alt=""><div class="feature-content"><span class="tag">'+s.cat+'</span><h3>'+s.title+'</h3><button class="read" data-open="'+s.id+'">Découvrir →</button></div></article>').join("")+'</div>'}
-function openArticle(id){let s=stories.find(x=>x.id===id);if(!s)return;$("#modalBody").innerHTML='<img src="'+s.image+'" alt=""><div class="modal-content"><div class="meta"><span class="tag">'+s.cat+'</span><span>'+s.date+'</span><span>Source : '+s.source+'</span></div><h2 id="modalTitle">'+s.title+'</h2><p>'+s.body+'</p>'+(s.url?'<p><a class="read" href="'+s.url+'" target="_blank" rel="noopener">Consulter la source originale ↗</a></p>':'')+'<div class="notice">Article éditorial. Consultez la source originale pour les informations détaillées et les éventuelles mises à jour.</div></div>';$("#modal").classList.add("open");document.body.style.overflow="hidden"}
-function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
-document.addEventListener("click",e=>{let o=e.target.closest("[data-open]"),b=e.target.closest("[data-save]"),c=e.target.closest("[data-cat]"),sc=e.target.closest("[data-scroll]"),ft=e.target.closest("[data-filter]"),rx=e.target.closest("[data-react]");if(o)openArticle(+o.dataset.open);if(rx){let all={};try{all=JSON.parse(localStorage.getItem("gvt-reactions")||"{}")}catch{}let id=rx.dataset.id;all[id]=all[id]===rx.dataset.react?"":rx.dataset.react;localStorage.setItem("gvt-reactions",JSON.stringify(all));render()}if(b){let id=+b.dataset.save,a=saved(),n=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem("gvt-saved",JSON.stringify(n));render()}if(c){activeCat=c.dataset.cat;savedOnly=false;render()}if(sc)document.getElementById(sc.dataset.scroll)?.scrollIntoView({behavior:"smooth"});if(ft){activeCat=ft.dataset.filter==="IA"?"Intelligence artificielle":ft.dataset.filter;render();$("#news").scrollIntoView({behavior:"smooth"})}});
-$("#search").addEventListener("input",e=>{query=e.target.value.toLowerCase();render()});$("#savedOnly").onclick=()=>{savedOnly=!savedOnly;$("#savedOnly").innerHTML=savedOnly?`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Tous les articles`:`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Favoris`;render()};$("#close").onclick=closeModal;$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-$("#theme").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("gvt-theme",document.body.classList.contains("light")?"light":"dark")};if(localStorage.getItem("gvt-theme")==="light")document.body.classList.add("light");
-$("#today").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());$("#year").textContent=new Date().getFullYear();renderFeatured();render();
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#install").textContent="Installer l'application"});$("#install").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else alert("Pour installer GomaVilleTech : ouvrez le menu de votre navigateur puis choisissez « Ajouter à l'écran d'accueil » ou « Installer l'application ».")};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
-const menuPopover=$("#menuPopover"),authOverlay=$("#authOverlay"),adOverlay=$("#adOverlay");function toggleMenu(){menuPopover.hidden=!menuPopover.hidden}$("#moreMenu")?.addEventListener("click",toggleMenu);$("#moreMenuDesktop")?.addEventListener("click",toggleMenu);document.addEventListener("click",e=>{if(!e.target.closest("#moreMenu")&&!e.target.closest("#moreMenuDesktop")&&!e.target.closest("#menuPopover"))menuPopover.hidden=true});function openLogin(){menuPopover.hidden=true;authOverlay.classList.add("open");authOverlay.setAttribute("aria-hidden","false")}function closeLogin(){authOverlay.classList.remove("open");authOverlay.setAttribute("aria-hidden","true")}document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))openLogin();if(e.target.closest("[data-auth-close]")||e.target===authOverlay)closeLogin();if(e.target.closest("[data-saved-menu]")){savedOnly=true;render();$("#news").scrollIntoView({behavior:"smooth"});menuPopover.hidden=true}if(e.target.closest("[data-share]")){menuPopover.hidden=true;if(navigator.share)navigator.share({title:"GomaVilleTech",url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("Lien copié."))}});$("#loginForm").addEventListener("submit",e=>{e.preventDefault();$("#authStatus").textContent="Connexion indisponible : aucun service d’authentification n’est encore connecté. Vos identifiants n’ont pas été envoyés ni enregistrés."});let adTimer=null,adStarted=0;function startAd(){if(sessionStorage.getItem("gvt-ad-seen")==="1")return;adOverlay.classList.add("open");adOverlay.setAttribute("aria-hidden","false");const close=$("#adDismiss"),label=close.querySelector("span"),count=$("#adCountdown"),progress=$("#adProgress");close.disabled=true;adStarted=Date.now();const tick=()=>{const elapsed=(Date.now()-adStarted)/1000,remaining=Math.max(0,6-elapsed);count.textContent=remaining>0?"Fermeture dans "+Math.ceil(remaining)+" s":"Vous pouvez fermer";progress.style.width=Math.min(100,elapsed/6*100)+"%";if(remaining<=0){close.disabled=false;label.textContent="Fermer";clearInterval(adTimer)}};tick();adTimer=setInterval(tick,100);close.onclick=()=>{if(close.disabled)return;adOverlay.classList.remove("open");adOverlay.setAttribute("aria-hidden","true");sessionStorage.setItem("gvt-ad-seen","1");clearInterval(adTimer)}}window.addEventListener("load",()=>setTimeout(startAd,900));document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLogin();menuPopover.hidden=true}});</script>
-</body></html>
+const videos=[
+ {id:"video-programming",type:"Vidéo",category:"Vidéo",title:"Comprendre la programmation en quatre minutes",date:"4 min",summary:"Une introduction rapide aux notions qui permettent de créer un programme informatique.",body:"Cette vidéo présente les bases de la programmation : donner des instructions à un ordinateur, organiser des étapes et utiliser des conditions pour obtenir un résultat. Elle constitue une première découverte du raisonnement informatique."},
+ {id:"video-schools",type:"Reportage",category:"Reportage",title:"Le numérique dans les écoles de Goma",date:"11 min",summary:"Un reportage consacré aux usages du numérique dans le milieu scolaire à Goma.",body:"Ce reportage s'intéresse à la place des outils numériques dans les écoles de Goma et aux possibilités qu'ils offrent pour apprendre, communiquer et organiser le travail scolaire."}
+];
+const allContent=[...articles,...videos];
+const $=s=>document.querySelector(s);
+let activeTab="accueil",currentArticle=null,searchOpen=false;
+function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function savedIds(){const v=readStore("rtnc-saved",[]);return Array.isArray(v)?v:[]}
+function isSaved(id){return savedIds().includes(id)}
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
+function storyCard(item){const video=item.id.startsWith("video-");return '<article class="story-card" data-open="'+item.id+'" tabindex="0" role="button" aria-label="Ouvrir : '+item.title.replaceAll('"','&quot;')+'"><div class="thumb '+(video?"play":"")+'" aria-hidden="true"></div><div><div class="story-meta">'+item.type+' · '+item.date+'</div><h3 class="story-title">'+item.title+'</h3><p class="story-desc">'+item.summary+'</p><span class="story-link">'+(video?"Voir les détails →":"Lire l'article →")+'</span></div></article>'}
+function renderLists(){const guides=articles.filter(x=>x.id==="python"||x.id==="security");const news=articles.filter(x=>x.id==="news-goma"||x.id==="news-business");$("#homeGuides").innerHTML=guides.map(storyCard).join("");$("#homeNews").innerHTML=news.map(storyCard).join("");$("#allNews").innerHTML=[...guides,...news].map(storyCard).join("");$("#allVideos").innerHTML=videos.map(storyCard).join("")}
+function setTab(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="view-"+tab);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(searchOpen){$("#searchInput").value="";searchOpen=false;$("#searchPanel").hidden=true;$("#searchToggle").setAttribute("aria-expanded","false")}}
+function openArticle(id){const item=allContent.find(x=>x.id===id);if(!item)return;currentArticle=item;$("#modalCategory").textContent=item.category;$("#modalTitle").textContent=item.title;$("#modalDate").textContent=item.date;$("#modalBody").textContent=item.body;$("#modalSave").textContent=isSaved(id)?"Enregistré":"Enregistrer";$("#articleModal").classList.add("open");document.body.style.overflow="hidden";$("#modalClose").focus()}
+function closeModal(){ $("#articleModal").classList.remove("open");document.body.style.overflow="";currentArticle=null}
+async function copyText(text,message){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy failed")}toast(message)}catch{toast("Copie impossible sur cet appareil")}}
+async function shareItem(item){const url=new URL(location.href);url.hash=item.id;const shareData={title:item.title,text:item.summary,url:url.href};if(navigator.share){try{await navigator.share(shareData);return}catch(err){if(err&&err.name==="AbortError")return}}await copyText(url.href,"Lien copié")}
+$("#modalSave").addEventListener("click",()=>{if(!currentArticle)return;let ids=savedIds();ids=ids.includes(currentArticle.id)?ids.filter(x=>x!==currentArticle.id):[...ids,currentArticle.id];writeStore("rtnc-saved",ids);$("#modalSave").textContent=ids.includes(currentArticle.id)?"Enregistré":"Enregistrer";toast(ids.includes(currentArticle.id)?"Article enregistré":"Article retiré des favoris")});
+$("#modalShare").addEventListener("click",()=>{if(currentArticle)shareItem(currentArticle)});
+$("#modalClose").addEventListener("click",closeModal);
+$("#articleModal").addEventListener("click",e=>{if(e.target===$("#articleModal"))closeModal()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)setTab(go.dataset.go);const open=e.target.closest("[data-open]");if(open&&!e.target.closest("[data-save]"))openArticle(open.dataset.open);const save=e.target.closest("[data-save]");if(save){e.stopPropagation();const id=save.dataset.save;let ids=savedIds();ids=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];writeStore("rtnc-saved",ids);toast(ids.includes(id)?"Article enregistré":"Article retiré des favoris")}const share=e.target.closest("[data-share]");if(share){e.stopPropagation();const item=allContent.find(x=>x.id===share.dataset.share);if(item)shareItem(item)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeLogin()}const card=e.target.closest(".story-card");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openArticle(card.dataset.open)}});
+$("#searchToggle").addEventListener("click",()=>{searchOpen=!searchOpen;$("#searchPanel").hidden=!searchOpen;$("#searchToggle").setAttribute("aria-expanded",String(searchOpen));$("#searchToggle").setAttribute("aria-label",searchOpen?"Fermer la recherche":"Ouvrir la recherche");if(searchOpen)$("#searchInput").focus();else{$("#searchInput").value="";renderLists()}});
+$("#searchInput").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("fr");const matches=allContent.filter(x=>(x.title+" "+x.summary+" "+x.category+" "+x.type).toLocaleLowerCase("fr").includes(q));const html=matches.length?matches.map(storyCard).join():'<div class="empty">Aucun résultat. Essayez un autre mot.</div>';document.querySelectorAll(".view").forEach(v=>v.hidden=true);const target=$("#view-"+activeTab);target.hidden=false;if(activeTab==="accueil"){$("#homeGuides").innerHTML=html;$("#homeNews").innerHTML=""}else if(activeTab==="actualites")$("#allNews").innerHTML=html;else if(activeTab==="videos")$("#allVideos").innerHTML=html;else{setTab("actualites");$("#allNews").innerHTML=html}});
+$("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");writeStore("rtnc-theme",light?"light":"dark");$("#themeToggle").textContent=light?"☾":"☼";$("#themeToggle").setAttribute("aria-label",light?"Activer le thème sombre":"Activer le thème clair")});
+if(readStore("rtnc-theme","dark")==="light"){document.body.classList.add("light");$("#themeToggle").textContent="☾";$("#themeToggle").setAttribute("aria-label","Activer le thème sombre")}
+$("#copyPage").addEventListener("click",()=>copyText(location.href,"Lien de la page copié"));
+function openLogin(){$("#loginModal").classList.add("open");document.body.style.overflow="hidden";$("#email").focus()}
+function closeLogin(){$("#loginModal").classList.remove("open");document.body.style.overflow="";$("#loginMessage").textContent=""}
+$("#loginOpen").addEventListener("click",openLogin);$("#loginClose").addEventListener("click",closeLogin);$("#loginModal").addEventListener("click",e=>{if(e.target===$("#loginModal"))closeLogin()});
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}$("#loginMessage").textContent="L'espace abonnés n'est pas encore ouvert. Merci de revenir bientôt."});
+renderLists();
+</script>
+</body>
+</html>
