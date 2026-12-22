@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B3B92">
-<meta name="description" content="RTNC — Radio Télévision Nationale Congolaise. Actualités, guides, vidéos, radio et télévision.">
-<meta property="og:title" content="RTNC — Radio Télévision Nationale Congolaise">
-<meta property="og:description" content="L'information, les programmes et les contenus de la RTNC.">
-<title>RTNC — Radio Télévision Nationale Congolaise</title>
+<meta name="description" content="NEWS + — Actualités, vidéos, radio et télévision. Actualités, guides, vidéos, radio et télévision.">
+<meta property="og:title" content="NEWS + — Actualités, vidéos, radio et télévision">
+<meta property="og:description" content="L'information, les programmes et les contenus de la NEWS +.">
+<title>NEWS + — Actualités, vidéos, radio et télévision</title>
 <style>
 :root{color-scheme:dark;--bg1:#0B3B92;--bg2:#061A44;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--line:rgba(255,255,255,.16);--text:#fff;--muted:#B9CBEF;--blue:#1A6BFF;--cyan:#6FD0FF;--shadow:0 14px 36px rgba(0,10,35,.25);--header:#082b70}
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .header-inner,.nav-wrap,.content{width:min(100%,480px);margin-inline:auto}
 .brand-row{display:flex;align-items:center;gap:10px;min-height:66px}
 .logo-ring{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
-.logo-ring img{width:100%;height:100%;object-fit:contain;padding:2px}
+.logo-mark{font-size:27px;font-weight:950;letter-spacing:-2px;color:#0B3B92}.logo-mark span{color:#1A6BFF}
 .brand-copy{min-width:0;flex:1}
 .brand-name{font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-1px}
 .brand-sub{font-size:11px;line-height:1.25;color:#e3edff;max-width:190px;margin-top:3px}
@@ -112,8 +112,8 @@ body.light .search-panel input{background:#fff;color:var(--text)}
 <header class="site-header">
  <div class="header-inner">
   <div class="brand-row">
-   <div class="logo-ring"><img src="data:image/png;base64,LOGO_PNG_PLACEHOLDER_PLACEHOLDER" alt="Logo RTNC"></div>
-   <div class="brand-copy"><div class="brand-name">RTNC</div><div class="brand-sub">Radio Télévision Nationale Congolaise</div></div>
+   <div class="logo-ring" aria-label="Logo NEWS +"><span class="logo-mark">N<span>+</span></span></div>
+   <div class="brand-copy"><div class="brand-name">NEWS +</div><div class="brand-sub">L’information en continu</div></div>
    <div class="brand-divider" aria-hidden="true"></div>
    <div class="actions">
     <button class="action-btn login" id="loginOpen" aria-label="Connexion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span>Connexion</span></button>
@@ -193,7 +193,7 @@ body.light .search-panel input{background:#fff;color:var(--text)}
   </div>
  </section>
 </main>
-<footer class="footer">RTNC — Radio Télévision Nationale Congolaise · © 2026</footer>
+<footer class="footer">NEWS + — Actualités, vidéos, radio et télévision · © 2026</footer>
 
 <div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-box">
@@ -239,7 +239,7 @@ const $=s=>document.querySelector(s);
 let activeTab="accueil",currentArticle=null,searchOpen=false;
 function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
-function savedIds(){const v=readStore("rtnc-saved",[]);return Array.isArray(v)?v:[]}
+function savedIds(){const v=readStore("newsplus-saved",[]);return Array.isArray(v)?v:[]}
 function isSaved(id){return savedIds().includes(id)}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
 function storyCard(item){const video=item.id.startsWith("video-");return '<article class="story-card" data-open="'+item.id+'" tabindex="0" role="button" aria-label="Ouvrir : '+item.title.replaceAll('"','&quot;')+'"><div class="thumb '+(video?"play":"")+'" aria-hidden="true"></div><div><div class="story-meta">'+item.type+' · '+item.date+'</div><h3 class="story-title">'+item.title+'</h3><p class="story-desc">'+item.summary+'</p><span class="story-link">'+(video?"Voir les détails →":"Lire l'article →")+'</span></div></article>'}
@@ -249,17 +249,17 @@ function openArticle(id){const item=allContent.find(x=>x.id===id);if(!item)retur
 function closeModal(){ $("#articleModal").classList.remove("open");document.body.style.overflow="";currentArticle=null}
 async function copyText(text,message){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy failed")}toast(message)}catch{toast("Copie impossible sur cet appareil")}}
 async function shareItem(item){const url=new URL(location.href);url.hash=item.id;const shareData={title:item.title,text:item.summary,url:url.href};if(navigator.share){try{await navigator.share(shareData);return}catch(err){if(err&&err.name==="AbortError")return}}await copyText(url.href,"Lien copié")}
-$("#modalSave").addEventListener("click",()=>{if(!currentArticle)return;let ids=savedIds();ids=ids.includes(currentArticle.id)?ids.filter(x=>x!==currentArticle.id):[...ids,currentArticle.id];writeStore("rtnc-saved",ids);$("#modalSave").textContent=ids.includes(currentArticle.id)?"Enregistré":"Enregistrer";toast(ids.includes(currentArticle.id)?"Article enregistré":"Article retiré des favoris")});
+$("#modalSave").addEventListener("click",()=>{if(!currentArticle)return;let ids=savedIds();ids=ids.includes(currentArticle.id)?ids.filter(x=>x!==currentArticle.id):[...ids,currentArticle.id];writeStore("newsplus-saved",ids);$("#modalSave").textContent=ids.includes(currentArticle.id)?"Enregistré":"Enregistrer";toast(ids.includes(currentArticle.id)?"Article enregistré":"Article retiré des favoris")});
 $("#modalShare").addEventListener("click",()=>{if(currentArticle)shareItem(currentArticle)});
 $("#modalClose").addEventListener("click",closeModal);
 $("#articleModal").addEventListener("click",e=>{if(e.target===$("#articleModal"))closeModal()});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
-document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)setTab(go.dataset.go);const open=e.target.closest("[data-open]");if(open&&!e.target.closest("[data-save]"))openArticle(open.dataset.open);const save=e.target.closest("[data-save]");if(save){e.stopPropagation();const id=save.dataset.save;let ids=savedIds();ids=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];writeStore("rtnc-saved",ids);toast(ids.includes(id)?"Article enregistré":"Article retiré des favoris")}const share=e.target.closest("[data-share]");if(share){e.stopPropagation();const item=allContent.find(x=>x.id===share.dataset.share);if(item)shareItem(item)}});
+document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)setTab(go.dataset.go);const open=e.target.closest("[data-open]");if(open&&!e.target.closest("[data-save]"))openArticle(open.dataset.open);const save=e.target.closest("[data-save]");if(save){e.stopPropagation();const id=save.dataset.save;let ids=savedIds();ids=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];writeStore("newsplus-saved",ids);toast(ids.includes(id)?"Article enregistré":"Article retiré des favoris")}const share=e.target.closest("[data-share]");if(share){e.stopPropagation();const item=allContent.find(x=>x.id===share.dataset.share);if(item)shareItem(item)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeLogin()}const card=e.target.closest(".story-card");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openArticle(card.dataset.open)}});
 $("#searchToggle").addEventListener("click",()=>{searchOpen=!searchOpen;$("#searchPanel").hidden=!searchOpen;$("#searchToggle").setAttribute("aria-expanded",String(searchOpen));$("#searchToggle").setAttribute("aria-label",searchOpen?"Fermer la recherche":"Ouvrir la recherche");if(searchOpen)$("#searchInput").focus();else{$("#searchInput").value="";renderLists()}});
 $("#searchInput").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("fr");const matches=allContent.filter(x=>(x.title+" "+x.summary+" "+x.category+" "+x.type).toLocaleLowerCase("fr").includes(q));const html=matches.length?matches.map(storyCard).join():'<div class="empty">Aucun résultat. Essayez un autre mot.</div>';document.querySelectorAll(".view").forEach(v=>v.hidden=true);const target=$("#view-"+activeTab);target.hidden=false;if(activeTab==="accueil"){$("#homeGuides").innerHTML=html;$("#homeNews").innerHTML=""}else if(activeTab==="actualites")$("#allNews").innerHTML=html;else if(activeTab==="videos")$("#allVideos").innerHTML=html;else{setTab("actualites");$("#allNews").innerHTML=html}});
-$("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");writeStore("rtnc-theme",light?"light":"dark");$("#themeToggle").textContent=light?"☾":"☼";$("#themeToggle").setAttribute("aria-label",light?"Activer le thème sombre":"Activer le thème clair")});
-if(readStore("rtnc-theme","dark")==="light"){document.body.classList.add("light");$("#themeToggle").textContent="☾";$("#themeToggle").setAttribute("aria-label","Activer le thème sombre")}
+$("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");writeStore("newsplus-theme",light?"light":"dark");$("#themeToggle").textContent=light?"☾":"☼";$("#themeToggle").setAttribute("aria-label",light?"Activer le thème sombre":"Activer le thème clair")});
+if(readStore("newsplus-theme","dark")==="light"){document.body.classList.add("light");$("#themeToggle").textContent="☾";$("#themeToggle").setAttribute("aria-label","Activer le thème sombre")}
 $("#copyPage").addEventListener("click",()=>copyText(location.href,"Lien de la page copié"));
 function openLogin(){$("#loginModal").classList.add("open");document.body.style.overflow="hidden";$("#email").focus()}
 function closeLogin(){$("#loginModal").classList.remove("open");document.body.style.overflow="";$("#loginMessage").textContent=""}
