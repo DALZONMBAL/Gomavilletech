@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102f50"/><stop offset="1" stop-color="#071426"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bdcff"/><stop offset="1" stop-color="#299be7"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M92 132h328v42H92zm0 103h328v42H92zm0 103h206v42H92z" fill="#294867"/><path d="M334 293l84 84-84 84" fill="none" stroke="url(#b)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="153" r="17" fill="#8bdcff"/><circle cx="128" cy="256" r="17" fill="#8bdcff"/><circle cx="128" cy="359" r="17" fill="#8bdcff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163b59"/><stop offset="1" stop-color="#071523"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bce9ff"/><stop offset=".55" stop-color="#65b9ed"/><stop offset="1" stop-color="#2e83bd"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="#d9f1ff" stroke-opacity=".16" stroke-width="3"/>
+<path d="M126 150c0-18 14-32 32-32h196c18 0 32 14 32 32v212c0 18-14 32-32 32H158c-18 0-32-14-32-32z" fill="url(#shine)" stroke="#b8e6ff" stroke-opacity=".24" stroke-width="5"/>
+<path d="M196 188h-25c-18 0-32 14-32 32v72c0 18 14 32 32 32h25m120-136h25c18 0 32 14 32 32v72c0 18-14 32-32 32h-25" fill="none" stroke="url(#glass)" stroke-width="27" stroke-linecap="round"/>
+<path d="M216 188v136m80-136v136" stroke="#d7f2ff" stroke-opacity=".9" stroke-width="17" stroke-linecap="round"/>
+<path d="M216 256h80" stroke="url(#glass)" stroke-width="20" stroke-linecap="round"/>
+<circle cx="256" cy="256" r="11" fill="#fff"/>
+</svg>
