@@ -12,6 +12,19 @@
 body.light{color-scheme:light;--bg:#f3f7fb;--panel:#fff;--panel2:#eaf2fa;--text:#102238;--muted:#586b80;--line:#d6e1eb;--shadow:0 18px 45px #17314b14;background:radial-gradient(ellipse at 80% -10%,#d6edff 0,transparent 40%),var(--bg)}body.light .header{background:#f3f7fbee}body.light .feature:after{background:linear-gradient(0deg,#071629eF 4%,#07162990 55%,transparent)}body.light .feature-content{color:#fff}body.light .card{background:#fff}body.light .dalzon{background:linear-gradient(120deg,#e0f2ff,#f5f9ff)}body.light .modal-box{background:#fff}
 @media(max-width:800px){.links{display:none}.nav{height:65px}.mobile-menu{display:inline-flex}.feature-grid{grid-template-columns:1fr}.feature.main{min-height:350px}.feature-stack{grid-template-columns:1fr 1fr}.feature-stack .feature{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}.dalzon{align-items:flex-start;flex-direction:column}}
 @media(max-width:540px){.shell{padding:0 15px}.topline .shell span:last-child{display:none}.nav-actions .install{display:none}.brand{font-size:18px}.hero h1{letter-spacing:-2px}.feature-stack{grid-template-columns:1fr}.feature-stack .feature{min-height:170px}.grid{grid-template-columns:1fr}.card img{height:205px}.section-head{align-items:start;flex-direction:column}.dalzon{padding:22px}.feature.main{min-height:360px}}
+
+.ad-slot{margin:28px 0;border:1px solid #27577c;border-radius:18px;background:linear-gradient(110deg,#102e4c,#0c1b30);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.ad-slot:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#218bd51c;right:8%;top:-130px}
+.ad-label{display:inline-block;color:#9bdcff;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.ad-slot h3{font-size:23px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.5px}.ad-slot p{margin:0;color:var(--muted);max-width:650px;font-size:13px}
+.ad-slot .primary,.ad-slot a{position:relative;z-index:1;white-space:nowrap;text-decoration:none}
+.ad-inline{margin:18px 0;border:1px dashed #32658b;border-radius:15px;padding:17px;background:#0d2136;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.ad-inline p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0 45px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}
+.info-card .symbol{font-size:25px}.info-card h3{margin:9px 0 5px;font-size:17px}.info-card p{margin:0;color:var(--muted);font-size:13px}
+body.light .ad-slot{background:linear-gradient(110deg,#e2f3ff,#f6fbff)}body.light .ad-inline{background:#edf6fd}
+@media(max-width:650px){.ad-slot{align-items:flex-start;flex-direction:column;padding:19px}.ad-inline{align-items:flex-start;flex-direction:column}.info-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -23,12 +36,30 @@ body.light{color-scheme:light;--bg:#f3f7fb;--panel:#fff;--panel2:#eaf2fa;--text:
 </div></header>
 <main id="home" class="shell">
 <section class="hero"><div class="eyebrow">◆ L'INFORMATION TECHNOLOGIQUE, AUTREMENT</div><h1>Comprendre le monde qui <span>se transforme.</span></h1><p>Les innovations, les idées et les actualités qui façonnent notre avenir. Suivez la technologie mondiale et les nouvelles de DALZON ENTREPRISE depuis un seul endroit.</p><div class="hero-actions"><button class="primary" data-scroll="news">Explorer les actualités&nbsp; →</button><button class="secondary" data-scroll="dalzon">Découvrir Dalzon Entreprise</button></div></section>
-<section aria-label="À la une"><div class="section-head"><div><div class="eyebrow">SÉLECTION ÉDITORIALE</div><h2>À la une</h2></div><span class="muted">Les sujets à suivre</span></div><div class="feature-grid" id="featured"></div></section>
+
+<section class="ad-slot" aria-label="Publicité TESTE">
+<div><span class="ad-label">Publicité · Partenaire de l'écosystème DALZON</span><h3>Découvrez TESTE, une plateforme numérique signée DALZON.</h3><p>Explorez sa présentation, ses fonctionnalités et ses conditions d'utilisation avant toute inscription. Vérifiez les conditions d'éligibilité et les informations de sécurité.</p></div>
+<a class="primary" href="https://teste.dalzonshule.com/" target="_blank" rel="noopener">Créer un compte / Découvrir TESTE ↗</a>
+</section><section aria-label="À la une"><div class="section-head"><div><div class="eyebrow">SÉLECTION ÉDITORIALE</div><h2>À la une</h2></div><span class="muted">Les sujets à suivre</span></div><div class="feature-grid" id="featured"></div></section>
 <section id="news"><div class="section-head"><div><div class="eyebrow">LE FIL DE L'INFORMATION</div><h2>Dernières actualités</h2></div><span class="muted" id="count"></span></div>
 <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher un sujet, une technologie..." aria-label="Rechercher"></label><button class="secondary" id="savedOnly">☆ Favoris</button></div>
 <div class="category" id="categories"><button class="active" data-cat="Tout">Tout</button><button data-cat="Intelligence artificielle">Intelligence artificielle</button><button data-cat="Cybersécurité">Cybersécurité</button><button data-cat="Innovation">Innovation</button><button data-cat="Smartphones">Smartphones</button><button data-cat="Science">Science</button><button data-cat="Dalzon Entreprise">Dalzon Entreprise</button></div>
 <div class="grid" id="articles"></div></section>
-<section class="dalzon" id="dalzon"><div><div class="eyebrow">LA TECHNOLOGIE AU SERVICE DE L'AVENIR</div><h2>Les actualités de DALZON ENTREPRISE</h2><p>Retrouvez les annonces, les projets, les événements et les réalisations de DALZON ENTREPRISE, acteur de l'innovation et de l'éducation numérique à Goma.</p></div><a class="primary" style="text-decoration:none;padding:13px 17px;border-radius:12px;white-space:nowrap" href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener">Visiter Dalzon Entreprise ↗</a></section>
+
+<div class="ad-inline" aria-label="Publicité TESTE">
+<div><span class="ad-label">Espace partenaire · TESTE</span><strong>Un projet numérique développé par DALZON ENTREPRISE</strong><p>Consultez la plateforme et prenez connaissance de ses conditions avant de vous inscrire.</p></div>
+<a class="read" href="https://teste.dalzonshule.com/" target="_blank" rel="noopener">Découvrir TESTE →</a>
+</div>
+<section aria-label="Guides et culture numérique">
+<div class="section-head"><div><div class="eyebrow">COMPRENDRE LE NUMÉRIQUE</div><h2>Guides et culture technologique</h2></div><span class="muted">Les essentiels à connaître</span></div>
+<div class="info-grid">
+<article class="info-card"><div class="symbol">🛡️</div><h3>Protéger ses comptes</h3><p>Utilisez un mot de passe unique, activez les protections supplémentaires et ne partagez jamais vos codes de connexion.</p></article>
+<article class="info-card"><div class="symbol">🤖</div><h3>Comprendre l'intelligence artificielle</h3><p>Vérifiez les réponses des outils d'IA, protégez vos informations personnelles et gardez un regard critique sur les contenus générés.</p></article>
+<article class="info-card"><div class="symbol">📱</div><h3>Bien utiliser son smartphone</h3><p>Installez les mises à jour, vérifiez les autorisations des applications et téléchargez depuis des sources fiables.</p></article>
+<article class="info-card"><div class="symbol">🌍</div><h3>Le numérique en Afrique</h3><p>Les compétences digitales, les infrastructures et l'entrepreneuriat technologique participent à la transformation des économies africaines.</p></article>
+<article class="info-card"><div class="symbol">💡</div><h3>Innover au quotidien</h3><p>Une innovation utile répond à un besoin réel, tient compte des utilisateurs et améliore progressivement l'expérience.</p></article>
+<article class="info-card"><div class="symbol">🎓</div><h3>Apprendre la programmation</h3><p>Commencez par les bases du web, pratiquez avec de petits projets et documentez les problèmes que vous résolvez.</p></article>
+</div></section><section class="dalzon" id="dalzon"><div><div class="eyebrow">LA TECHNOLOGIE AU SERVICE DE L'AVENIR</div><h2>Les actualités de DALZON ENTREPRISE</h2><p>Retrouvez les annonces, les projets, les événements et les réalisations de DALZON ENTREPRISE, acteur de l'innovation et de l'éducation numérique à Goma.</p></div><a class="primary" style="text-decoration:none;padding:13px 17px;border-radius:12px;white-space:nowrap" href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener">Visiter Dalzon Entreprise ↗</a></section>
 </main>
 <footer class="footer" id="footer"><div class="shell"><div class="footer-row"><div><a class="brand" href="#"><img src="./icon.svg" alt=""><span>GOMA<em>VILLE</em>TECH</span></a><p>Un regard clair sur les technologies qui changent le monde.</p></div><div><strong>Édité par DALZON ENTREPRISE</strong><p>Goma, Nord-Kivu, République démocratique du Congo</p><a href="https://dalzonentreprise.dalzonshule.com/" target="_blank" rel="noopener">dalzonentreprise.dalzonshule.com</a></div></div><div class="notice">GomaVilleTech est un média éditorial. Les articles externes renvoient vers leurs sources d'origine. Les actualités de démonstration doivent être remplacées ou validées par la rédaction avant publication officielle. Les favoris et préférences sont enregistrés sur cet appareil.</div><p>© <span id="year"></span> GomaVilleTech — Une initiative de DALZON ENTREPRISE.</p></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="iconbtn close" id="close" aria-label="Fermer">✕</button><div id="modalBody"></div></div></div>
