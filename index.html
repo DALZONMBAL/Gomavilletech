@@ -241,7 +241,7 @@ body.light .membership-plan{background:#f7fbff}
  <div class="header-inner">
   <div class="brand-row">
    <div class="logo-ring" aria-label="Logo NEWS +"><span class="logo-mark">N<span>+</span></span></div>
-   <div class="brand-copy"><div class="brand-name">NEWS +</div><div class="brand-sub">L’information en continu</div></div>
+   <div class="brand-copy"><div class="brand-name">NEWS +</div><div class="brand-sub">L’information en continu · DALZON ENTREPRISE</div></div>
    <div class="brand-divider" aria-hidden="true"></div>
    <div class="actions">
     <button class="action-btn login" id="loginOpen" aria-label="Connexion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span>Connexion</span></button>
@@ -341,10 +341,10 @@ body.light .membership-plan{background:#f7fbff}
      <div id="newsCertifiedStatus"></div>
      <div class="membership-grid">
       <section class="membership-plan"><h3>FREE</h3><div class="membership-price">0 $ / mois</div><p>Lecture des actualités avec publicité.</p><button class="secondary" type="button" disabled>Formule gratuite</button></section>
-      <section class="membership-plan"><h3>PREMIUM</h3><div class="membership-price">1,90 $ / 30 jours</div><p>Lecture sans publicité et accès à l’espace abonnés. Le badge de certification TESTE reste soumis à la validation officielle.</p><button class="primary" type="button" data-buy-plan="PREMIUM">Choisir PREMIUM</button></section>
-      <section class="membership-plan"><h3>PREMIUM+</h3><div class="membership-price">2,50 $ / 30 jours</div><p>Tous les avantages PREMIUM et accès prioritaire aux avantages abonnés. Le badge de certification TESTE reste soumis à la validation officielle.</p><button class="primary" type="button" data-buy-plan="PREMIUM_PLUS">Choisir PREMIUM+</button></section>
+      <section class="membership-plan"><h3>PREMIUM</h3><div class="membership-price">1,90 $ / 30 jours</div><p>Lecture sans publicité et accès à l’espace abonnés. Badge NEWS + actif pendant 30 jours après paiement. La vérification d’identité TESTE reste indépendante.</p><button class="primary" type="button" data-buy-plan="PREMIUM">Choisir PREMIUM</button></section>
+      <section class="membership-plan"><h3>PREMIUM+</h3><div class="membership-price">2,50 $ / 30 jours</div><p>Tous les avantages PREMIUM, accès prioritaire et badge NEWS + actif pendant 30 jours après paiement. La vérification d’identité TESTE reste indépendante.</p><button class="primary" type="button" data-buy-plan="PREMIUM_PLUS">Choisir PREMIUM+</button></section>
      </div>
-     <p class="membership-note">Le paiement est débité en USD du solde interne TESTE. Il s’agit d’un solde interne à l’application, pas d’un paiement bancaire ou Mobile Money. Chaque formule payante couvre 30 jours.</p>
+     <p class="membership-note">Le paiement est débité en USD du solde interne TESTE. Il s’agit d’un solde interne à l’application, pas d’un paiement bancaire ou Mobile Money. Chaque formule payante couvre 30 jours. Le badge NEWS + confirme uniquement l’abonnement actif, pas l’identité civile.</p>
      <p class="login-message" id="membershipMessage" role="status"></p>
     </div>
     <button class="secondary" id="logoutButton" type="button" style="margin-top:12px">Se déconnecter</button>
@@ -385,19 +385,15 @@ function renderNewsMembership(){
  const planName=newsMembership.plan==="PREMIUM_PLUS"?"PREMIUM+":newsMembership.plan;
  if(current)current.innerHTML="Formule actuelle : <strong>"+planName+"</strong>";
  if(expiry)expiry.textContent=paidMembershipActive()?"Valable jusqu’au "+new Date(newsMembership.expires_at).toLocaleDateString("fr-FR"):"Aucun abonnement payant actif.";
- if(cert){cert.replaceChildren();if(newsMembership.certified){const mark=document.createElement("span");mark.className="news-certified";mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 14.7 4l3.5-.1 1.1 3.3 2.8 2.1-1.1 3.3 1.1 3.3-2.8 2.1-1.1 3.3-3.5-.1L12 21.8 9.3 19.6l-3.5.1-1.1-3.3-2.8-2.1L3 11l-1.1-3.3 2.8-2.1 1.1-3.3 3.5.1L12 1.8Zm-1.2 13.6 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6Z"/></svg>Compte TESTE certifié';cert.append(mark)}else{cert.textContent="Compte TESTE non certifié ou certification en attente."}}
+ if(cert){cert.replaceChildren();if(paidMembershipActive()){const mark=document.createElement("span");mark.className="news-certified";mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 14.7 4l3.5-.1 1.1 3.3 2.8 2.1-1.1 3.3 1.1 3.3-2.8 2.1-1.1 3.3-3.5-.1L12 21.8 9.3 19.6l-3.5.1-1.1-3.3-2.8-2.1L3 11l-1.1-3.3 2.8-2.1 1.1-3.3 3.5.1L12 1.8Zm-1.2 13.6 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6Z"/></svg>Abonné NEWS + certifié';cert.append(mark)}else{cert.textContent="Aucun badge d’abonnement actif."}}
  document.querySelectorAll("[data-buy-plan]").forEach(button=>{const same=paidMembershipActive()&&newsMembership.plan===button.dataset.buyPlan;button.disabled=!!same;button.textContent=same?"Formule active":"Choisir "+(button.dataset.buyPlan==="PREMIUM_PLUS"?"PREMIUM+":"PREMIUM")});
  if(ad&&paidMembershipActive())ad.classList.remove("show");
 }
 async function loadNewsMembership(){
  if(!newsUser||!newsSupabase){newsMembership={plan:"FREE",status:"active",expires_at:null,certified:false};renderNewsMembership();return}
- const [subResult,certResult]=await Promise.all([
-  newsSupabase.from("newsplus_subscriptions").select("plan,status,expires_at").eq("user_id",newsUser.id).maybeSingle(),
-  newsSupabase.from("teste_certified_accounts").select("user_id").eq("user_id",newsUser.id).maybeSingle()
- ]);
+ const subResult=await newsSupabase.from("newsplus_subscriptions").select("plan,status,expires_at").eq("user_id",newsUser.id).maybeSingle();
  if(subResult.error)throw new Error("Abonnements non configurés : exécutez le fichier SQL NEWS + dans Supabase.");
- if(certResult.error)throw new Error("Lecture de la certification TESTE impossible : vérifiez les autorisations RLS.");
- newsMembership={plan:subResult.data?.plan||"FREE",status:subResult.data?.status||"active",expires_at:subResult.data?.expires_at||null,certified:!!certResult.data};
+ newsMembership={plan:subResult.data?.plan||"FREE",status:subResult.data?.status||"active",expires_at:subResult.data?.expires_at||null,certified:false};
  if(newsMembership.expires_at&&Date.parse(newsMembership.expires_at)<=Date.now())newsMembership.status="expired";
  renderNewsMembership();
 }
