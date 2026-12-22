@@ -8,8 +8,10 @@
 <meta property="og:title" content="NEWS + — Actualités, vidéos, radio et télévision">
 <meta property="og:description" content="L'information, les programmes et les contenus de la NEWS +.">
 <title>NEWS + — Actualités, vidéos, radio et télévision</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 <style>
-:root{color-scheme:dark;--bg1:#0B3B92;--bg2:#061A44;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--line:rgba(255,255,255,.16);--text:#fff;--muted:#B9CBEF;--blue:#1A6BFF;--cyan:#6FD0FF;--shadow:0 14px 36px rgba(0,10,35,.25);--header:#082b70}
+:root{color-scheme:dark;--brand-blue:#38BDF8;--bg1:#0B3B92;--bg2:#061A44;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--line:rgba(255,255,255,.16);--text:#fff;--muted:#B9CBEF;--blue:#1A6BFF;--cyan:#6FD0FF;--shadow:0 14px 36px rgba(0,10,35,.25);--header:#082b70}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:165px}
 body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 92% 4%,rgba(111,208,255,.28),transparent 32%),linear-gradient(180deg,var(--bg1),var(--bg2));padding-bottom:env(safe-area-inset-bottom)}
@@ -46,7 +48,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .visual:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}
 .hero-content{padding:18px 18px 17px}
 .kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--cyan);font-size:11px;font-weight:800}
-.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:9px;background:var(--blue);color:white;font-size:11px;font-weight:800}
+.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:9px;background:var(--brand-blue);color:#05264A;font-size:11px;font-weight:800}
 .hero-title{font-size:25px;line-height:1.16;letter-spacing:-.6px;font-weight:800;margin:12px 0 8px}
 .summary{color:var(--muted);margin:0;font-size:13px;line-height:1.65}
 .hero-actions{display:flex;align-items:center;gap:9px;margin-top:16px}
@@ -55,7 +57,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .icon-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .section{margin:25px 0}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:13px}
-.section-label{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:10px;font-weight:800}
+.section-label{display:flex;align-items:center;gap:8px;color:var(--brand-blue);font-size:10px;font-weight:800}
 .section-label:before{content:"";width:23px;height:3px;border-radius:5px;background:var(--blue)}
 .section-title{font-size:21px;line-height:1.2;font-weight:800;margin:5px 0 2px;letter-spacing:-.4px}
 .section-sub{font-size:12px;color:var(--muted);margin:0}
@@ -64,15 +66,15 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .story-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 8px 22px rgba(0,10,35,.13);cursor:pointer}
 .thumb{position:relative;width:104px;height:88px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 75% 25%,rgba(111,208,255,.5),transparent 28%),linear-gradient(145deg,#1a6bff,#08265f)}
 .thumb.play:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:white;color:#1256c5;display:grid;place-items:center;padding-left:3px;font-size:15px;box-shadow:0 5px 14px #001c4b55}
-.story-meta{font-size:10px;color:var(--cyan);font-weight:750;margin-bottom:3px}
+.story-meta{font-size:10px;color:var(--brand-blue);font-weight:750;margin-bottom:3px}
 .story-title{font-size:14px;line-height:1.3;font-weight:800;margin:0 0 4px}
 .story-date{font-size:10px;color:var(--muted)}
 .story-desc{font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0 0}
-.story-link{display:inline-block;margin-top:7px;color:#a9dfff;font-size:11px;font-weight:800}
+.story-link{display:inline-block;margin-top:7px;color:var(--brand-blue);font-size:11px;font-weight:800}
 .empty{padding:28px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px}
 .schedule{display:grid;gap:9px}
 .schedule-item{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
-.time{min-width:58px;color:var(--cyan);font-weight:850;font-size:14px;font-variant-numeric:tabular-nums}
+.time{min-width:58px;color:var(--brand-blue);font-weight:850;font-size:14px;font-variant-numeric:tabular-nums}
 .program{font-size:14px;font-weight:750}
 .view-heading{margin:5px 0 15px}
 .view-heading h1{font-size:25px;line-height:1.15;margin:4px 0;font-weight:800}
@@ -92,10 +94,33 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .secondary{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:10px 13px;font-size:12px;font-weight:750}
 .toast{position:fixed;z-index:100;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#fff;color:#12305d;padding:10px 15px;border-radius:30px;font-size:12px;font-weight:800;box-shadow:var(--shadow);transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.brand-name{color:#fff;text-shadow:0 0 18px rgba(56,189,248,.22)}
+.pill.brand-pill{background:#38BDF8;color:#062746}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:#D71920;color:#fff;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:livePulse 1.35s infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.broadcast-card{padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);margin:12px 0 18px}
+.broadcast-screen{position:relative;aspect-ratio:16/9;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(56,189,248,.3),transparent 30%),linear-gradient(135deg,#061a44,#0b3b92 60%,#04122d);display:grid;place-items:center;border:1px solid rgba(255,255,255,.13)}
+.broadcast-screen video{width:100%;height:100%;object-fit:contain;background:#020914}
+.screen-brand{font-size:clamp(34px,10vw,58px);font-weight:950;letter-spacing:-3px;color:#fff;text-shadow:0 5px 28px #0008}
+.screen-brand span{color:#38BDF8}
+.broadcast-overlay{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}
+.broadcast-title{font-size:18px;font-weight:850;margin:13px 0 3px}
+.broadcast-note{font-size:12px;color:var(--muted);margin:0}
+.broadcast-status{font-size:11px;color:#38BDF8;font-weight:800;margin-top:12px}
+.broadcast-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.broadcast-controls button{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:9px 12px;font-size:12px;font-weight:750}
+.broadcast-controls button:disabled{opacity:.45;cursor:not-allowed}
+.source-link{display:inline-block;margin-top:8px;color:#38BDF8;font-size:11px;font-weight:800;text-decoration:none}
+.source-link:hover{text-decoration:underline}
+.editorial-note{padding:12px 14px;border-left:3px solid #38BDF8;background:rgba(56,189,248,.08);border-radius:0 12px 12px 0;color:var(--muted);font-size:11px;margin:16px 0}
+body.light .broadcast-card{background:#fff}
+body.light .broadcast-controls button{color:var(--text);background:rgba(15,70,150,.06)}
+
 .login-form{display:grid;gap:10px;margin-top:15px}
 .login-form label{font-size:12px;font-weight:750}
 .login-form input{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:12px;color:var(--text)}
-.login-message{font-size:12px;color:var(--cyan);margin:12px 0 0}
+.login-message{font-size:12px;color:var(--brand-blue);margin:12px 0 0}
 body.light{color-scheme:light;--bg1:#eaf3ff;--bg2:#f7faff;--panel:rgba(255,255,255,.88);--panel2:#fff;--line:rgba(20,54,100,.14);--text:#10264a;--muted:#536b8e;--header:#fff;--shadow:0 12px 30px rgba(30,75,130,.10);background:radial-gradient(ellipse at 92% 4%,rgba(26,107,255,.13),transparent 32%),linear-gradient(180deg,var(--bg1),var(--bg2))}
 body.light .brand-sub{color:#536b8e}
 body.light .action-btn,body.light .more,body.light .icon-action,body.light .secondary{background:rgba(15,70,150,.06);color:var(--text)}
@@ -137,33 +162,33 @@ body.light .search-panel input{background:#fff;color:var(--text)}
 
 <main class="content">
  <section class="view" id="view-accueil" aria-label="Accueil">
-  <article class="card hero-card" data-open="lead">
+  <article class="card hero-card" data-open="global-ai">
    <div class="visual" aria-hidden="true"></div>
    <div class="hero-content">
-    <div class="kicker"><span class="pill">Dalzon Entreprise</span><span>À la une</span></div>
-    <h1 class="hero-title">Dalzon Entreprise : construire des solutions numériques utiles</h1>
-    <p class="summary">Programmation, éducation numérique et innovation : la vision d'une entreprise technologique née à Goma.</p>
+    <div class="kicker"><span class="pill brand-pill">DALZON ENTREPRISE</span><span>À la une</span></div>
+    <h1 class="hero-title">La technologie transforme les entreprises : les grandes tendances à suivre</h1>
+    <p class="summary">Intelligence artificielle, cybersécurité, énergie et innovation : NEWS + suit les entreprises qui font évoluer le monde et Goma.</p>
     <div class="hero-actions">
      <button class="primary" data-open="lead">Lire l'article →</button>
-     <button class="icon-action" data-save="lead" aria-label="Enregistrer l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
-     <button class="icon-action" data-share="lead" aria-label="Partager l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7 7.4 4.5"/></svg></button>
+     <button class="icon-action" data-save="global-ai" aria-label="Enregistrer l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
+     <button class="icon-action" data-share="global-ai" aria-label="Partager l’article"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7 7.4 4.5"/></svg></button>
     </div>
    </div>
   </article>
 
   <section class="section">
-   <div class="section-head"><div><div class="section-label">Comprendre le numérique</div><h2 class="section-title">Guides et culture technologique</h2><p class="section-sub">Les essentiels à connaître</p></div><button class="more" data-go="actualites">Voir plus →</button></div>
+   <div class="section-head"><div><div class="section-label">Écosystème numérique</div><h2 class="section-title">Les entreprises qui innovent</h2><p class="section-sub">Goma, Afrique et grandes entreprises mondiales</p></div><button class="more" data-go="actualites">Voir plus →</button></div>
    <div class="story-list" id="homeGuides"></div>
   </section>
 
   <section class="section">
-   <div class="section-head"><div><div class="section-label">Dernières nouvelles</div><h2 class="section-title">Actualités</h2></div><button class="more" data-go="actualites">Voir plus →</button></div>
+   <div class="section-head"><div><div class="section-label">À la une</div><h2 class="section-title">Actualités technologiques</h2></div><button class="more" data-go="actualites">Voir plus →</button></div>
    <div class="story-list" id="homeNews"></div>
   </section>
  </section>
 
  <section class="view" id="view-actualites" hidden>
-  <div class="view-heading"><div class="section-label">Information et apprentissage</div><h1>Actualités et guides</h1><p>Articles, dossiers et conseils pratiques.</p></div>
+  <div class="view-heading"><div class="section-label">NEWS + · TECHNOLOGIE</div><h1>Actualités technologiques</h1><p>Goma, RDC, Afrique et grandes entreprises mondiales.</p></div><div class="editorial-note">Les articles indiquent leur média source. Les dossiers locaux sont identifiés comme présentations d’écosystème lorsqu’il ne s’agit pas d’une annonce récente vérifiée.</div>
   <div class="story-list" id="allNews"></div>
  </section>
 
@@ -173,25 +198,12 @@ body.light .search-panel input{background:#fff;color:var(--text)}
  </section>
 
  <section class="view" id="view-radio" hidden>
-  <div class="view-heading"><div class="section-label">À écouter</div><h1>Programmes radio</h1><p>La grille des rendez-vous de la journée.</p></div>
-  <div class="schedule">
-   <div class="schedule-item"><span class="time">06:00</span><span class="program">Journal du matin</span></div>
-   <div class="schedule-item"><span class="time">08:30</span><span class="program">Économie et entreprises</span></div>
-   <div class="schedule-item"><span class="time">12:00</span><span class="program">Journal de midi</span></div>
-   <div class="schedule-item"><span class="time">18:00</span><span class="program">Le numérique au quotidien</span></div>
-   <div class="schedule-item"><span class="time">20:00</span><span class="program">Journal du soir</span></div>
-  </div>
- </section>
+  <div class="view-heading"><div class="section-label">STUDIO NEWS +</div><h1>Radio NEWS +</h1><p>Écoutez notre programme audio en direct.</p></div>
+<section class="broadcast-card" aria-label="Lecteur radio en direct"><div class="broadcast-screen"><div class="screen-brand">NEWS<span>+</span> RADIO</div><div class="broadcast-overlay"><span class="live-pill"><i class="live-dot"></i> EN DIRECT</span><span class="pill">AUDIO</span></div></div><audio id="radioPlayer" controls preload="none" style="width:100%;margin-top:14px"></audio><h2 class="broadcast-title">La radio NEWS +</h2><p class="broadcast-note">Actualités, analyses, innovation et économie numérique.</p><div class="broadcast-status" id="radioStatus" role="status">Flux audio en attente de configuration.</div><div class="broadcast-controls"><button id="radioPlay" type="button" disabled>▶ Écouter le direct</button><button id="radioStop" type="button">■ Arrêter</button></div></section></section>
 
  <section class="view" id="view-television" hidden>
-  <div class="view-heading"><div class="section-label">À l’écran</div><h1>Programmes télévision</h1><p>Les rendez-vous annoncés pour la soirée.</p></div>
-  <div class="schedule">
-   <div class="schedule-item"><span class="time">19:00</span><span class="program">Journal télévisé</span></div>
-   <div class="schedule-item"><span class="time">19:30</span><span class="program">Magazine culturel</span></div>
-   <div class="schedule-item"><span class="time">20:15</span><span class="program">Reportage</span></div>
-   <div class="schedule-item"><span class="time">21:00</span><span class="program">Débat du soir</span></div>
-  </div>
- </section>
+  <div class="view-heading"><div class="section-label">STUDIO NEWS +</div><h1>Télévision NEWS +</h1><p>Regardez notre chaîne en direct.</p></div>
+<section class="broadcast-card" aria-label="Lecteur télévision en direct"><div class="broadcast-screen"><video id="tvPlayer" controls playsinline preload="none" aria-label="Télévision NEWS +"></video><div class="broadcast-overlay"><span class="live-pill"><i class="live-dot"></i> EN DIRECT</span><span class="pill">TV</span></div><div class="screen-brand" id="tvPlaceholder">NEWS<span>+</span> TV</div></div><h2 class="broadcast-title">NEWS + Télévision</h2><p class="broadcast-note">Le direct vidéo de NEWS + : journaux, reportages et émissions.</p><div class="broadcast-status" id="tvStatus" role="status">Flux vidéo en attente de configuration.</div><div class="broadcast-controls"><button id="tvPlay" type="button" disabled>▶ Regarder le direct</button><button id="tvStop" type="button">■ Arrêter</button></div></section></section>
 </main>
 <footer class="footer">NEWS + — Actualités, vidéos, radio et télévision · © 2026</footer>
 
@@ -201,7 +213,7 @@ body.light .search-panel input{background:#fff;color:var(--text)}
   <div class="modal-content">
    <div class="modal-top"><span class="pill" id="modalCategory"></span><button class="close" id="modalClose" aria-label="Fermer la fenêtre">×</button></div>
    <h2 id="modalTitle"></h2><div class="modal-date" id="modalDate"></div>
-   <div class="modal-body" id="modalBody"></div>
+   <div class="modal-body" id="modalBody"></div><a class="source-link" id="modalSource" hidden target="_blank" rel="noopener noreferrer">Consulter la source originale ↗</a>
    <div class="modal-actions"><button class="primary" id="modalSave">Enregistrer</button><button class="secondary" id="modalShare">Partager</button></div>
   </div>
  </div>
@@ -224,17 +236,22 @@ body.light .search-panel input{background:#fff;color:var(--text)}
 <script>
 "use strict";
 const articles = [
- {id:"lead",type:"À la une",category:"Dalzon Entreprise",title:"Dalzon Entreprise : construire des solutions numériques utiles",date:"À la une",summary:"Programmation, éducation numérique et innovation : la vision d'une entreprise technologique née à Goma.",body:"Née à Goma, Dalzon Entreprise développe des logiciels, forme des jeunes à la programmation et conçoit des outils numériques pour les écoles et les petites structures. Son objectif : proposer des solutions simples, fiables et adaptées au contexte local."},
- {id:"python",type:"Guide",category:"Guide",title:"Apprendre à programmer avec Python",date:"12 min de lecture",summary:"Installez Python, comprenez les variables et les conditions, écrivez vos premières fonctions, puis réalisez un petit projet concret. Quinze minutes par jour suffisent pour progresser régulièrement.",body:"Pour commencer avec Python, installez une version récente du langage et choisissez un éditeur de code simple. Apprenez d'abord à afficher un message, à stocker une valeur dans une variable et à utiliser les conditions. Passez ensuite aux boucles et aux fonctions. Terminez chaque étape par un petit exercice : calculer une moyenne, convertir une température ou organiser une liste. Une pratique régulière et progressive aide à comprendre les notions et à gagner en autonomie."},
- {id:"security",type:"Sécurité",category:"Sécurité",title:"Protéger ses comptes en ligne",date:"8 min de lecture",summary:"Utilisez un mot de passe différent pour chaque service, activez la double authentification et ne communiquez jamais un code reçu par message. En cas de doute, passez par le site officiel du service.",body:"La protection des comptes commence par un mot de passe unique et difficile à deviner pour chaque service. Un gestionnaire de mots de passe peut aider à les conserver en sécurité. Activez la double authentification lorsqu'elle est proposée et ne partagez jamais un code de vérification reçu par SMS ou par application. Méfiez-vous des liens inattendus et ouvrez directement le site officiel lorsque vous devez vérifier une demande."},
- {id:"news-goma",type:"Actualité",category:"Éducation",title:"De nouveaux ateliers de numérique ouverts aux jeunes à Goma",date:"Hier",summary:"Des ateliers de découverte de l'informatique et de la bureautique se tiennent cette semaine. Ils sont ouverts aux élèves et aux jeunes, sans expérience préalable.",body:"Des ateliers de découverte de l'informatique et de la bureautique sont annoncés cette semaine à Goma. Ils s'adressent aux élèves et aux jeunes qui souhaitent acquérir des bases pratiques, même sans expérience préalable. Les séances permettent de se familiariser avec les outils numériques et les usages courants de l'ordinateur."},
- {id:"news-business",type:"Actualité",category:"Économie",title:"Le numérique aide les petites entreprises à mieux gérer leur activité",date:"Il y a 2 jours",summary:"Beaucoup de commerçants utilisent désormais leur téléphone pour suivre leurs ventes, encaisser des paiements et répondre à leurs clients.",body:"Les outils numériques accessibles sur téléphone facilitent certaines tâches quotidiennes des petites entreprises. Des commerçants s'en servent pour noter les ventes, suivre les paiements et communiquer avec leurs clients. Une utilisation organisée de ces outils peut améliorer le suivi de l'activité et faire gagner du temps."}
+{id:"global-ai",type:"Monde · Intelligence artificielle",category:"Intelligence artificielle",title:"Les grandes entreprises d’IA au cœur du débat sur les règles de sécurité",date:"22 décembre 2026",summary:"Aux États-Unis, plusieurs acteurs majeurs de l’intelligence artificielle défendent des propositions de tests indépendants et de signalement des incidents pour les modèles avancés.",body:"Les entreprises d’intelligence artificielle et les responsables publics discutent de nouvelles règles pour mieux évaluer les systèmes avancés, signaler les incidents et renforcer la sécurité. Le débat porte notamment sur les tests avant lancement et la responsabilité des acteurs du secteur.",source:"Reuters",sourceUrl:"https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/"},
+{id:"global-openai",type:"Monde · Entreprises",category:"Entreprises mondiales",title:"L’IA d’entreprise évolue vers des outils capables d’accomplir des tâches complexes",date:"21 décembre 2026",summary:"Les grands laboratoires élargissent leurs travaux vers les outils professionnels, l’ingénierie logicielle et la recherche, avec une attention accrue à la supervision.",body:"Les entreprises technologiques explorent des systèmes d’IA capables d’assister des équipes dans des tâches professionnelles plus complexes. Cette évolution renforce aussi les discussions sur la supervision humaine, les contrôles d’accès et la sécurité des outils autonomes.",source:"Reuters",sourceUrl:"https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/"},
+{id:"global-cyber",type:"Monde · Cybersécurité",category:"Cybersécurité",title:"Les entreprises renforcent leurs défenses face à l’accélération des cybermenaces",date:"19 décembre 2026",summary:"Des spécialistes de la cybersécurité alertent sur l’augmentation du volume et de la vitesse des attaques assistées par l’IA.",body:"Des spécialistes expliquent que les outils d’intelligence artificielle peuvent accélérer certaines opérations malveillantes et augmenter le nombre d’incidents à traiter. Les organisations sont encouragées à maintenir leurs logiciels à jour, renforcer les accès et préparer leurs équipes à réagir rapidement.",source:"The Guardian",sourceUrl:"https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out"},
+{id:"goma-alpha",type:"Goma · Entreprise",category:"Entreprises de Goma",title:"Alpha Impact lance ses activités technologiques à Goma",date:"13 octobre 2026",summary:"La société a annoncé l’ouverture de son siège à Goma avec des services technologiques, de formation et d’accompagnement entrepreneurial.",body:"Selon Beroya FM, Alpha Impact a officiellement lancé ses activités à Goma en octobre 2026. L’entreprise a présenté une offre mêlant solutions technologiques, formation, accompagnement entrepreneurial et initiatives environnementales. Ce dossier local illustre la diversité des initiatives qui se développent dans l’écosystème de Goma.",source:"Beroya FM",sourceUrl:"https://beroyafm.net/goma-alpha-impact-lance-ses-activites-et-ouvre-de-nouvelles-perspectives-aux-entrepreneurs/"},
+{id:"goma-hub",type:"Goma · Innovation",category:"Écosystème de Goma",title:"Goma Hub accompagne la formation aux technologies Web3",date:"Dossier écosystème",summary:"Le hub communautaire met l’accent sur la formation de développeurs et les usages concrets des technologies blockchain et Web3.",body:"Le réseau Wada présente Goma Hub comme un espace communautaire de formation aux technologies Cardano et Web3 à Goma. Ses activités annoncées comprennent la formation de développeurs et des projets liés à l’écotourisme et au développement local. Il s’agit d’un dossier de présentation, et non d’une annonce de lancement récente.",source:"Wada",sourceUrl:"https://wada.org/active-hubs-and-projects/"},
+{id:"goma-nuru",type:"Goma · Énergie et technologie",category:"Entreprises de Goma",title:"Nuru : l’énergie solaire et les mini-réseaux au service de Goma",date:"Dossier entreprise",summary:"L’entreprise développe des solutions d’énergie renouvelable et de connectivité, avec des activités présentées à Goma et dans d’autres villes de RDC.",body:"Nuru décrit son activité autour des mini-réseaux solaires et des services d’énergie renouvelable. Son profil d’entreprise indique des opérations à Goma et dans plusieurs autres localités de la RDC. L’énergie fiable est un enjeu essentiel pour les entreprises, les services numériques et les communautés.",source:"Nuru · Profil d’entreprise",sourceUrl:"https://cd.linkedin.com/company/nurucongo"},
+{id:"goma-bora",type:"Goma · Industrie technologique",category:"Entreprises de Goma",title:"Bora Technology : l’ingénierie locale au service de solutions pratiques",date:"Dossier entreprise",summary:"Cette entreprise basée à Goma présente des activités d’ingénierie, de conception et de conseil autour de technologies adaptées aux besoins locaux.",body:"Bora Technology se présente comme une entreprise d’ingénieurs et de concepteurs basée à Goma. Son profil mentionne des projets de technologies appliquées et des services techniques. NEWS + présente cette entreprise dans le cadre d’un dossier sur les acteurs technologiques locaux ; les informations détaillées doivent être confirmées auprès de l’entreprise avant toute actualisation.",source:"Bora Technology · Profil d’entreprise",sourceUrl:"https://cd.linkedin.com/company/bora-technology"},
+{id:"africa-tech",type:"Afrique · Écosystème tech",category:"Technologie en Afrique",title:"Fintech, acquisitions et intelligence artificielle : les tendances de la tech africaine en 2026",date:"21 décembre 2026",summary:"Le bilan annuel de Techpoint revient sur les évolutions des startups africaines, des paiements numériques et des investissements technologiques.",body:"Le secteur technologique africain évolue entre services financiers numériques, infrastructures, intelligence artificielle et consolidation des entreprises. Le bilan de Techpoint souligne notamment les mouvements de startups et les changements de stratégie de plusieurs acteurs du continent.",source:"Techpoint Africa",sourceUrl:"https://techpoint.africa/insight/techpoint-digest-1501/"},
+{id:"guide-security",type:"Guide pratique",category:"Conseils numériques",title:"Les gestes essentiels pour protéger une entreprise en ligne",date:"Guide NEWS +",summary:"Mises à jour, mots de passe uniques, sauvegardes et contrôle des accès : les bases d’une meilleure hygiène numérique.",body:"Les entreprises peuvent améliorer leur sécurité en gardant leurs logiciels à jour, en utilisant des mots de passe uniques, en activant l’authentification à plusieurs facteurs et en limitant les accès aux seules personnes qui en ont besoin. Des sauvegardes régulières et une procédure simple de signalement des incidents aident aussi à réduire les conséquences d’un problème."}
 ];
 const videos=[
  {id:"video-programming",type:"Vidéo",category:"Vidéo",title:"Comprendre la programmation en quatre minutes",date:"4 min",summary:"Une introduction rapide aux notions qui permettent de créer un programme informatique.",body:"Cette vidéo présente les bases de la programmation : donner des instructions à un ordinateur, organiser des étapes et utiliser des conditions pour obtenir un résultat. Elle constitue une première découverte du raisonnement informatique."},
  {id:"video-schools",type:"Reportage",category:"Reportage",title:"Le numérique dans les écoles de Goma",date:"11 min",summary:"Un reportage consacré aux usages du numérique dans le milieu scolaire à Goma.",body:"Ce reportage s'intéresse à la place des outils numériques dans les écoles de Goma et aux possibilités qu'ils offrent pour apprendre, communiquer et organiser le travail scolaire."}
 ];
 const allContent=[...articles,...videos];
+const LIVE_CONFIG={tv:"",radio:""}; // Ajouter ici les URL officielles des flux de diffusion.
 const $=s=>document.querySelector(s);
 let activeTab="accueil",currentArticle=null,searchOpen=false;
 function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
@@ -242,10 +259,10 @@ function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value
 function savedIds(){const v=readStore("newsplus-saved",[]);return Array.isArray(v)?v:[]}
 function isSaved(id){return savedIds().includes(id)}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
-function storyCard(item){const video=item.id.startsWith("video-");return '<article class="story-card" data-open="'+item.id+'" tabindex="0" role="button" aria-label="Ouvrir : '+item.title.replaceAll('"','&quot;')+'"><div class="thumb '+(video?"play":"")+'" aria-hidden="true"></div><div><div class="story-meta">'+item.type+' · '+item.date+'</div><h3 class="story-title">'+item.title+'</h3><p class="story-desc">'+item.summary+'</p><span class="story-link">'+(video?"Voir les détails →":"Lire l'article →")+'</span></div></article>'}
-function renderLists(){const guides=articles.filter(x=>x.id==="python"||x.id==="security");const news=articles.filter(x=>x.id==="news-goma"||x.id==="news-business");$("#homeGuides").innerHTML=guides.map(storyCard).join("");$("#homeNews").innerHTML=news.map(storyCard).join("");$("#allNews").innerHTML=[...guides,...news].map(storyCard).join("");$("#allVideos").innerHTML=videos.map(storyCard).join("")}
+function storyCard(item){const video=item.id.startsWith("video-");return '<article class="story-card" data-open="'+item.id+'" tabindex="0" role="button" aria-label="Ouvrir : '+item.title.replaceAll('"','&quot;')+'"><div class="thumb '+(video?"play":"")+'" aria-hidden="true"></div><div><div class="story-meta">'+item.type+' · '+item.date+'</div><h3 class="story-title">'+item.title+'</h3><p class="story-desc">'+item.summary+'</p><span class="story-link">'+(video?"Voir les détails →":"Lire l’article →")+'</span>'+(item.source?'<div class="story-date">Source : '+item.source+'</div>':"")+(item.sourceUrl?'<a class="source-link" href="'+item.sourceUrl+'" target="_blank" rel="noopener noreferrer">Lire la source ↗</a>':"")+'</div></article>'}
+function renderLists(){const local=articles.filter(x=>x.id.startsWith("goma-"));const global=articles.filter(x=>!x.id.startsWith("goma-")&&x.id!=="guide-security");$("#homeGuides").innerHTML=local.map(storyCard).join("");$("#homeNews").innerHTML=global.slice(0,4).map(storyCard).join("");$("#allNews").innerHTML=articles.map(storyCard).join("");$("#allVideos").innerHTML=videos.map(storyCard).join("")}
 function setTab(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="view-"+tab);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(searchOpen){$("#searchInput").value="";searchOpen=false;$("#searchPanel").hidden=true;$("#searchToggle").setAttribute("aria-expanded","false")}}
-function openArticle(id){const item=allContent.find(x=>x.id===id);if(!item)return;currentArticle=item;$("#modalCategory").textContent=item.category;$("#modalTitle").textContent=item.title;$("#modalDate").textContent=item.date;$("#modalBody").textContent=item.body;$("#modalSave").textContent=isSaved(id)?"Enregistré":"Enregistrer";$("#articleModal").classList.add("open");document.body.style.overflow="hidden";$("#modalClose").focus()}
+function openArticle(id){const item=allContent.find(x=>x.id===id);if(!item)return;currentArticle=item;$("#modalCategory").textContent=item.category;$("#modalTitle").textContent=item.title;$("#modalDate").textContent=item.date+(item.source?" · Source : "+item.source:"");$("#modalBody").textContent=item.body;const source=$("#modalSource");source.hidden=!item.sourceUrl;if(item.sourceUrl){source.href=item.sourceUrl;source.textContent="Consulter "+(item.source||"la source originale")+" ↗"}$("#modalSave").textContent=isSaved(id)?"Enregistré":"Enregistrer";$("#articleModal").classList.add("open");document.body.style.overflow="hidden";$("#modalClose").focus()}
 function closeModal(){ $("#articleModal").classList.remove("open");document.body.style.overflow="";currentArticle=null}
 async function copyText(text,message){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy failed")}toast(message)}catch{toast("Copie impossible sur cet appareil")}}
 async function shareItem(item){const url=new URL(location.href);url.hash=item.id;const shareData={title:item.title,text:item.summary,url:url.href};if(navigator.share){try{await navigator.share(shareData);return}catch(err){if(err&&err.name==="AbortError")return}}await copyText(url.href,"Lien copié")}
@@ -266,6 +283,8 @@ function closeLogin(){$("#loginModal").classList.remove("open");document.body.st
 $("#loginOpen").addEventListener("click",openLogin);$("#loginClose").addEventListener("click",closeLogin);$("#loginModal").addEventListener("click",e=>{if(e.target===$("#loginModal"))closeLogin()});
 $("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;if(!email||!password){$("#loginMessage").textContent="Renseignez votre adresse e-mail et votre mot de passe.";return}$("#loginMessage").textContent="L'espace abonnés n'est pas encore ouvert. Merci de revenir bientôt."});
 renderLists();
+function configureLive(kind){const tv=kind==="tv",player=$(tv?"#tvPlayer":"#radioPlayer"),url=LIVE_CONFIG[tv?"tv":"radio"],status=$(tv?"#tvStatus":"#radioStatus"),play=$(tv?"#tvPlay":"#radioPlay"),stop=$(tv?"#tvStop":"#radioStop"),placeholder=tv?$("#tvPlaceholder"):null;if(url){player.src=url;play.disabled=false;status.textContent="Flux configuré. Appuyez sur lecture pour démarrer.";if(placeholder)placeholder.hidden=true;play.addEventListener("click",()=>player.play().catch(()=>status.textContent="Lecture impossible : vérifiez le flux et la connexion."));stop.addEventListener("click",()=>{player.pause();player.currentTime=0})}else{status.textContent="Le lecteur est prêt, mais l’adresse officielle du flux "+(tv?"vidéo":"audio")+" n’a pas encore été fournie. Aucun faux direct n’est diffusé.";play.disabled=true;stop.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load()})}}
+configureLive("tv");configureLive("radio");
 </script>
 </body>
 </html>
