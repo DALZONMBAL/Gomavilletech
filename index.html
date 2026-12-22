@@ -334,6 +334,7 @@ $("#loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("
 renderLists();
 function configureLive(kind){const tv=kind==="tv";if(tv){$("#tvStatus").textContent="Lecteur YouTube intégré. Appuyez sur lecture pour regarder le direct.";return}const player=$("#radioPlayer"),url=LIVE_CONFIG.radio,status=$("#radioStatus"),play=$("#radioPlay"),stop=$("#radioStop");if(url){player.src=url;play.disabled=false;status.textContent="Flux configuré. Appuyez sur lecture pour démarrer.";play.addEventListener("click",()=>player.play().catch(()=>status.textContent="Lecture impossible : vérifiez le flux et la connexion."));stop.addEventListener("click",()=>{player.pause();player.currentTime=0})}else{status.textContent="Le lecteur est prêt, mais l’adresse officielle du flux audio n’a pas encore été fournie. Aucun faux direct n’est diffusé.";play.disabled=true;stop.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load()})}}
 configureLive("tv");configureLive("radio");
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("NEWS + : service worker non enregistré",error)))}
 </script>
 </body>
 </html>
