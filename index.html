@@ -478,5 +478,6 @@ function configureLive(kind){const tv=kind==="tv";if(tv){$("#tvStatus").textCont
 configureLive("tv");configureLive("radio");
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("NEWS + : service worker non enregistré",error)))}
 </script>
+<script src="./dalzon-assistant.js?v=1" data-site="dalzon-news" defer></script>
 </body>
 </html>
